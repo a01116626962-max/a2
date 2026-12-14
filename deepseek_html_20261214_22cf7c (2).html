@@ -1,0 +1,2465 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no" />
+<meta name="theme-color" content="#2d7a68" />
+<title>Imparo — مراجعة الإيطالية</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><circle cx='50' cy='50' r='45' fill='%232d7a68'/><text x='50' y='68' font-size='60' text-anchor='middle' fill='white' font-family='Georgia'>I</text></svg>">
+<style>
+* { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+[hidden] { display: none !important; }
+:root { --bg: #f7f5f0; --surface: #ffffff; --surface-2: #fbfaf7; --primary: #2d7a68; --primary-dark: #1f5a4c; --primary-soft: #e4f1ed; --easy: #4caf7d; --easy-soft: #e6f5ee; --medium: #eba827; --medium-soft: #fdf3e0; --hard: #e76f51; --hard-soft: #fbe8e2; --skip: #8a9995; --text: #23302c; --text-soft: #6b7a76; --border: #ece8e1; --shadow-sm: 0 1px 3px rgba(30,45,40,.06); --shadow-lg: 0 10px 30px rgba(30,45,40,.14); --radius-sm: 12px; --radius: 16px; --radius-lg: 22px; }
+html, body { height: 100%; background: var(--bg); color: var(--text); font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Kufi Arabic", "Tahoma", sans-serif; font-size: 15px; line-height: 1.5; -webkit-font-smoothing: antialiased; overscroll-behavior-y: none; }
+body { min-height: 100vh; }
+.boot-screen, .error-screen { position: fixed; inset: 0; z-index: 999; background: var(--bg); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 20px; padding: 24px; text-align: center; }
+.boot-logo { display: flex; align-items: center; gap: 10px; }
+.boot-logo h1 { font-size: 32px; font-weight: 800; color: var(--primary-dark); }
+.boot-logo .brand-dot { width: 16px; height: 16px; border-radius: 50%; background: var(--primary); box-shadow: 0 0 0 6px var(--primary-soft); }
+.boot-spinner { width: 38px; height: 38px; border: 3px solid var(--border); border-top-color: var(--primary); border-radius: 50%; animation: spin .8s linear infinite; }
+@keyframes spin { to { transform: rotate(360deg); } }
+.boot-text { color: var(--text-soft); font-size: 14px; min-height: 20px; }
+.error-icon { font-size: 56px; }
+.error-screen h2 { font-size: 20px; font-weight: 800; color: var(--hard); }
+.error-screen p { color: var(--text-soft); font-size: 14px; max-width: 340px; line-height: 1.6; white-space: pre-wrap; }
+.error-screen .btn { max-width: 240px; }
+.app { max-width: 480px; margin: 0 auto; min-height: 100vh; display: flex; flex-direction: column; background: var(--bg); }
+.app-header { position: sticky; top: 0; z-index: 20; display: flex; align-items: center; justify-content: space-between; padding: 14px 18px; background: rgba(247,245,240,.88); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); border-bottom: 1px solid var(--border); }
+.brand { display: flex; align-items: center; gap: 8px; cursor: pointer; }
+.brand-dot { width: 12px; height: 12px; border-radius: 50%; background: var(--primary); box-shadow: 0 0 0 4px var(--primary-soft); }
+.brand h1 { font-size: 19px; font-weight: 700; letter-spacing: .3px; color: var(--primary-dark); }
+.header-meta { display: flex; align-items: center; gap: 8px; }
+.sync-dot { width: 9px; height: 9px; border-radius: 50%; background: #b9c7c3; transition: background .2s ease; }
+.sync-dot.online { background: var(--easy); box-shadow: 0 0 0 3px rgba(76,175,125,.2); }
+.sync-dot.syncing { background: var(--medium); box-shadow: 0 0 0 3px rgba(235,168,39,.2); animation: pulse 1s infinite; }
+.sync-dot.offline { background: var(--hard); }
+@keyframes pulse { 0%,100%{transform:scale(1);} 50%{transform:scale(1.2);} }
+.streak-badge { display: inline-flex; align-items: center; gap: 5px; background: #fff; padding: 6px 11px; border-radius: 999px; border: 1px solid var(--border); font-weight: 700; font-size: 13px; color: var(--hard); box-shadow: var(--shadow-sm); cursor: pointer; transition: transform .12s ease; }
+.streak-badge:active { transform: scale(.96); }
+.streak-badge .shield-count { color: #3a6a92; font-size: 12.5px; }
+.app-main { flex: 1; padding: 18px; padding-bottom: 40px; }
+.view { display: none; animation: fadeUp .28s ease; }
+.view.is-active { display: block; }
+@keyframes fadeUp { from { opacity:0; transform:translateY(6px); } to { opacity:1; transform:none; } }
+.mode-tabs { display: flex; gap: 4px; background: var(--surface-2); padding: 4px; border-radius: 14px; margin-bottom: 14px; border: 1px solid var(--border); }
+.mode-tab { flex: 1; padding: 10px 8px; border: none; background: transparent; border-radius: 10px; cursor: pointer; font-family: inherit; font-size: 13.5px; font-weight: 700; color: var(--text-soft); display: flex; align-items: center; justify-content: center; gap: 6px; transition: background .15s ease, color .15s ease; }
+.mode-tab.active { background: var(--surface); color: var(--primary-dark); box-shadow: var(--shadow-sm); }
+.mode-tab-badge { background: var(--primary-soft); color: var(--primary-dark); border-radius: 999px; padding: 1px 8px; font-size: 11.5px; font-weight: 800; }
+.mode-tab.active .mode-tab-badge { background: var(--primary); color: white; }
+.stats-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 16px; }
+.stat-card { background: var(--surface); border-radius: var(--radius); padding: 14px 12px; text-align: center; box-shadow: var(--shadow-sm); border: 1px solid var(--border); }
+.stat-value { font-size: 24px; font-weight: 800; color: var(--primary-dark); line-height: 1.2; }
+.stat-label { font-size: 12px; color: var(--text-soft); margin-top: 2px; }
+.btn { border: none; border-radius: var(--radius); padding: 14px 18px; font-family: inherit; font-size: 15px; font-weight: 700; cursor: pointer; transition: transform .12s ease, box-shadow .2s ease, background .2s ease; display: inline-flex; align-items: center; justify-content: center; gap: 8px; width: 100%; }
+.btn:active { transform: scale(.98); }
+.btn:disabled { opacity: .6; cursor: not-allowed; }
+.btn-primary { background: var(--primary); color: #fff; box-shadow: 0 6px 16px rgba(45,122,104,.28); }
+.btn-primary:hover:not(:disabled) { background: var(--primary-dark); }
+.btn-primary:disabled { background: #b9c7c3; box-shadow: none; }
+.btn-secondary { background: var(--primary-soft); color: var(--primary-dark); }
+.btn-secondary:hover:not(:disabled) { background: #d5ebe4; }
+.btn-icon { background: transparent; border: none; width: 38px; height: 38px; border-radius: 50%; font-size: 17px; color: var(--text); cursor: pointer; display: inline-flex; align-items: center; justify-content: center; transition: background .15s ease, opacity .2s ease; }
+.btn-icon:hover:not(:disabled) { background: rgba(0,0,0,.06); }
+.btn-icon:disabled { opacity: .35; cursor: not-allowed; }
+.btn-hero { padding: 20px 22px; border-radius: var(--radius-lg); font-size: 16px; justify-content: space-between; margin-bottom: 12px; }
+.btn-hero-count { background: rgba(255,255,255,.25); border-radius: 999px; padding: 3px 12px; font-size: 14px; font-weight: 800; }
+.btn-starred { padding: 14px 18px; border-radius: var(--radius); font-size: 14.5px; justify-content: space-between; margin-bottom: 18px; }
+.card { background: var(--surface); border-radius: var(--radius); padding: 18px; box-shadow: var(--shadow-sm); border: 1px solid var(--border); margin-bottom: 16px; }
+.section-title { font-size: 14px; font-weight: 700; color: var(--text-soft); margin-bottom: 12px; }
+.input { width: 100%; border: 1px solid var(--border); background: var(--surface-2); padding: 12px 14px; border-radius: var(--radius-sm); font-family: inherit; font-size: 15px; color: var(--text); outline: none; margin-bottom: 10px; transition: border-color .15s ease, background .15s ease; }
+.input:focus { border-color: var(--primary); background: #fff; }
+textarea.input { resize: vertical; min-height: 60px; }
+select.input { cursor: pointer; }
+.lists-nav { display: flex; flex-direction: column; gap: 8px; }
+.list-btn { display: flex; align-items: center; gap: 12px; width: 100%; padding: 14px 16px; background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); cursor: pointer; font-family: inherit; font-size: 15px; color: var(--text); text-align: right; box-shadow: var(--shadow-sm); transition: transform .12s ease, border-color .15s ease; }
+.list-btn:hover { border-color: var(--primary); transform: translateY(-1px); }
+.list-icon { font-size: 18px; }
+.list-text { flex: 1; font-weight: 600; }
+.list-count { background: var(--primary-soft); color: var(--primary-dark); border-radius: 999px; padding: 2px 10px; font-size: 13px; font-weight: 700; min-width: 30px; text-align: center; }
+.list-btn[data-list="starred"] .list-count, .list-btn[data-list="ar-starred"] .list-count { background: #fff5d6; color: #a77a00; }
+.review-header { display: flex; align-items: center; gap: 6px; margin-bottom: 16px; }
+.review-progress { flex: 1; display: flex; align-items: center; gap: 10px; }
+.progress-track { flex: 1; height: 6px; background: var(--border); border-radius: 999px; overflow: hidden; }
+.progress-fill { height: 100%; width: 0%; background: linear-gradient(90deg, var(--primary), var(--easy)); border-radius: 999px; transition: width .35s ease; }
+#progressText { font-size: 12.5px; color: var(--text-soft); font-weight: 700; white-space: nowrap; }
+.star-btn { font-size: 20px; transition: transform .15s ease, color .15s ease; }
+.star-btn.on { color: #f0a500; filter: drop-shadow(0 0 4px rgba(240,165,0,.35)); }
+.star-btn:active { transform: scale(.9); }
+.star-btn.pulse { animation: starPulse .4s ease; }
+@keyframes starPulse { 0%{transform:scale(1);} 50%{transform:scale(1.4);} 100%{transform:scale(1);} }
+.skip-header-btn { font-size: 18px; }
+.undo-btn { font-size: 16px; }
+.card-stage { perspective: 1400px; margin-bottom: 18px; }
+.flip-card { cursor: pointer; }
+.flip-card-inner { display: grid; transition: transform .6s cubic-bezier(.4,.2,.2,1); transform-style: preserve-3d; }
+.flip-card.is-flipped .flip-card-inner { transform: rotateY(180deg); }
+.flip-face { grid-area: 1/1; backface-visibility: hidden; -webkit-backface-visibility: hidden; background: var(--surface); border-radius: var(--radius-lg); padding: 28px 22px; box-shadow: var(--shadow-lg); border: 1px solid var(--border); min-height: 320px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 16px; }
+.flip-back { transform: rotateY(180deg); background: linear-gradient(160deg, #ffffff, #f1faf6); }
+.sentence-it { font-size: 26px; font-weight: 700; line-height: 1.5; color: var(--text); text-align: center; direction: ltr; font-family: "Georgia", "Iowan Old Style", serif; }
+.sentence-it .word { display: inline-block; padding: 0 2px; border-radius: 6px; transition: background .15s ease, color .15s ease; cursor: pointer; }
+.sentence-it .word:hover, .sentence-it .word:active { background: var(--primary-soft); color: var(--primary-dark); }
+.sentence-ar { font-size: 22px; font-weight: 600; color: var(--primary-dark); text-align: center; line-height: 1.6; }
+.speak-row { display: flex; gap: 10px; align-items: center; justify-content: center; }
+.btn-speak { background: var(--primary-soft); color: var(--primary-dark); border: none; width: 52px; height: 52px; border-radius: 50%; font-size: 22px; cursor: pointer; box-shadow: var(--shadow-sm); transition: transform .15s ease, background .15s ease; }
+.btn-speak.slow { width: 42px; height: 42px; font-size: 17px; background: var(--surface-2); color: var(--text-soft); border: 1px solid var(--border); }
+.btn-speak:active { transform: scale(.94); }
+.hint { font-size: 12.5px; color: var(--text-soft); text-align: center; }
+.word-train-points { display: flex; gap: 5px; justify-content: center; }
+.word-train-point { width: 12px; height: 12px; border-radius: 50%; background: var(--border); transition: background .2s ease; }
+.word-train-point.filled { background: var(--easy); box-shadow: 0 0 6px rgba(76,175,125,.4); }
+.rating-row { display: grid; grid-template-columns: 1fr 1fr 1fr 1fr; gap: 8px; visibility: hidden; transition: visibility .2s; }
+.rating-row.cols-3 { grid-template-columns: 1fr 1fr 1fr; }
+.rating-row.is-visible { visibility: visible; }
+.btn-rating { display: flex; flex-direction: column; align-items: center; gap: 5px; padding: 13px 5px; border: none; border-radius: var(--radius); cursor: pointer; font-family: inherit; font-weight: 700; font-size: 12px; transition: transform .12s ease, box-shadow .2s ease, opacity .2s ease; box-shadow: var(--shadow-sm); }
+.btn-rating:active:not(:disabled) { transform: scale(.96); }
+.btn-rating:disabled { opacity: .4; cursor: not-allowed; box-shadow: none; }
+.rating-emoji { font-size: 20px; }
+.btn-hard { background: var(--hard-soft); color: #a94633; }
+.btn-medium { background: var(--medium-soft); color: #a76b0f; }
+.btn-easy { background: var(--easy-soft); color: #2c8159; }
+.btn-skip { background: var(--surface-2); color: var(--skip); border: 1.5px dashed #cfd6d3; box-shadow: none; }
+.btn-rehab-rate { background: #e8f1f8; color: #3a6a92; }
+#view-summary { text-align: center; padding-top: 20px; }
+.summary-emoji { font-size: 64px; margin-bottom: 8px; animation: pop .5s ease; }
+@keyframes pop { 0%{transform:scale(0);} 60%{transform:scale(1.15);} 100%{transform:scale(1);} }
+.summary-title { font-size: 24px; font-weight: 800; color: var(--primary-dark); margin-bottom: 4px; }
+.summary-sub { color: var(--text-soft); margin-bottom: 22px; }
+.summary-stats { background: var(--surface); border-radius: var(--radius); padding: 18px; margin-bottom: 22px; box-shadow: var(--shadow-sm); border: 1px solid var(--border); display: grid; grid-template-columns: 1fr 1fr; gap: 14px 8px; }
+.summary-item { display: flex; flex-direction: column; gap: 2px; }
+.summary-item .v { font-size: 22px; font-weight: 800; }
+.summary-item .l { font-size: 12px; color: var(--text-soft); }
+.summary-item.easy .v { color: var(--easy); }
+.summary-item.medium .v { color: var(--medium); }
+.summary-item.hard .v { color: var(--hard); }
+.summary-item.skip .v { color: var(--skip); }
+.summary-item.total .v { color: var(--primary-dark); }
+.list-header { display: flex; align-items: center; gap: 8px; margin-bottom: 14px; }
+.list-header h2 { font-size: 18px; font-weight: 800; }
+.list-actions { display: flex; gap: 8px; margin-bottom: 12px; }
+.list-actions .btn { flex: 1; padding: 10px 12px; font-size: 13.5px; border-radius: 12px; }
+.search-bar { position: relative; margin-bottom: 12px; }
+.search-bar input { padding-right: 38px; margin: 0; }
+.search-bar .search-icon { position: absolute; right: 12px; top: 50%; transform: translateY(-50%); color: var(--text-soft); font-size: 15px; pointer-events: none; }
+.list-content { display: flex; flex-direction: column; gap: 10px; }
+.list-item { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 14px; box-shadow: var(--shadow-sm); }
+.list-item-it { direction: ltr; text-align: left; font-family: "Georgia", serif; font-size: 16px; font-weight: 700; margin-bottom: 6px; }
+.list-item-ar { font-size: 14.5px; color: var(--text-soft); margin-bottom: 8px; }
+.list-item-meta { display: flex; flex-wrap: wrap; gap: 6px; font-size: 11.5px; color: var(--text-soft); margin-bottom: 10px; }
+.badge { background: var(--surface-2); border: 1px solid var(--border); padding: 2px 8px; border-radius: 999px; }
+.badge.easy { background: var(--easy-soft); color: #2c8159; border-color: transparent; }
+.badge.medium { background: var(--medium-soft); color: #a76b0f; border-color: transparent; }
+.badge.hard { background: var(--hard-soft); color: #a94633; border-color: transparent; }
+.badge.frozen { background: #e8f1f8; color: #3a6a92; border-color: transparent; }
+.badge.starred { background: #fff5d6; color: #a77a00; border-color: transparent; }
+.badge.rehab { background: #e5f0ff; color: #3a5ba8; border-color: transparent; }
+.list-item-actions { display: flex; gap: 6px; flex-wrap: wrap; }
+.mini-btn { border: none; border-radius: 10px; padding: 7px 10px; font-family: inherit; font-size: 12.5px; font-weight: 700; cursor: pointer; background: var(--surface-2); color: var(--text); border: 1px solid var(--border); transition: transform .1s ease, background .15s ease; }
+.mini-btn:active { transform: scale(.96); }
+.mini-btn.ok { background: var(--easy-soft); color: #2c8159; border-color: transparent; }
+.mini-btn.no { background: var(--hard-soft); color: #a94633; border-color: transparent; }
+.mini-btn.freeze { background: #e8f1f8; color: #3a6a92; border-color: transparent; }
+.mini-btn.danger { background: #fbe8e2; color: #a94633; border-color: transparent; }
+.mini-btn.star-on { background: #fff5d6; color: #a77a00; border-color: transparent; }
+.mini-btn.edit { background: #eef3ff; color: #3a5ba8; border-color: transparent; }
+.mini-btn.rehab-btn { background: #e5f0ff; color: #3a5ba8; border-color: transparent; }
+.empty-state { text-align: center; color: var(--text-soft); padding: 40px 12px; font-size: 14px; }
+.empty-state .em { font-size: 40px; display: block; margin-bottom: 10px; }
+.future-card { margin-bottom: 16px; }
+.future-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+.future-btn { display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 10px 4px; background: var(--surface-2); border: 1px solid var(--border); border-radius: var(--radius-sm); cursor: pointer; font-family: inherit; color: var(--text-soft); transition: border-color .15s, transform .1s, background .15s; }
+.future-btn:hover:not(:disabled) { border-color: var(--primary); background: #fff; }
+.future-btn:active:not(:disabled) { transform: scale(.97); }
+.future-btn:disabled { opacity: .45; cursor: not-allowed; }
+.future-count { font-size: 18px; font-weight: 800; color: var(--primary-dark); line-height: 1.2; }
+.future-label { font-size: 11.5px; font-weight: 600; }
+.popup-overlay { position: fixed; inset: 0; z-index: 100; background: rgba(20,30,28,.45); backdrop-filter: blur(3px); display: none; align-items: center; justify-content: center; padding: 16px; animation: fadeIn .2s ease; }
+.popup-overlay.is-open { display: flex; }
+@keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+@keyframes slideUp { from { transform: translateY(20px); opacity: 0; } to { transform: none; opacity: 1; } }
+.dict-popup { background: var(--surface); border-radius: var(--radius-lg); width: 100%; max-width: 400px; max-height: 88vh; overflow-y: auto; box-shadow: var(--shadow-lg); animation: slideUp .25s ease; overflow-x: hidden; }
+.dict-header { display: flex; align-items: center; justify-content: space-between; padding: 12px 16px; background: var(--surface-2); border-bottom: 1px solid var(--border); }
+.dict-header-left { display: flex; align-items: center; gap: 8px; font-weight: 700; font-size: 13px; }
+.dict-type-icon { font-size: 18px; line-height: 1; }
+.dict-type-label { padding: 3px 11px; border-radius: 999px; background: var(--surface); border: 1px solid var(--border); font-size: 11.5px; font-weight: 700; letter-spacing: .3px; }
+.dict-header-main { padding: 14px 18px 6px; text-align: center; position: relative; }
+.dict-word { font-size: 26px; font-weight: 800; color: var(--text); font-family: "Georgia", serif; margin-bottom: 4px; line-height: 1.2; display: inline-block; }
+.dict-lemma { font-size: 13.5px; color: var(--text-soft); font-style: italic; font-family: "Georgia", serif; }
+.dict-speak-btn { background: var(--primary-soft); color: var(--primary-dark); border: none; width: 30px; height: 30px; border-radius: 50%; font-size: 14px; cursor: pointer; margin-inline-start: 8px; vertical-align: middle; transition: transform .12s ease; }
+.dict-speak-btn:active { transform: scale(.9); }
+.dict-body { padding: 8px 18px 18px; }
+.dict-meaning { font-size: 17px; font-weight: 600; padding: 12px 14px; background: var(--surface-2); border-radius: var(--radius-sm); margin-bottom: 12px; text-align: center; line-height: 1.6; }
+.dict-summary { padding: 12px 14px; border-radius: var(--radius-sm); margin-bottom: 12px; }
+.summary-label { font-size: 12px; font-weight: 800; margin-bottom: 6px; opacity: .9; letter-spacing: .2px; }
+.summary-text { font-size: 14px; line-height: 1.7; white-space: pre-wrap; word-break: break-word; }
+.dict-popup[data-type="verb"] .dict-header { background: linear-gradient(135deg, #e0ecff, #c7d9ff); border-bottom-color: #b8ceff; }
+.dict-popup[data-type="verb"] .dict-type-label { background: #4a6ee0; color: #fff; border-color: transparent; }
+.dict-popup[data-type="verb"] .dict-word { color: #2a4cb5; }
+.dict-popup[data-type="verb"] .dict-lemma { color: #5a7ec0; }
+.dict-popup[data-type="verb"] .dict-meaning { background: #e8efff; color: #2a4cb5; }
+.dict-popup[data-type="preposition"] .dict-header { background: linear-gradient(135deg, #ffe8d4, #ffd4b3); border-bottom-color: #ffc094; }
+.dict-popup[data-type="preposition"] .dict-type-label { background: #e08a3a; color: #fff; border-color: transparent; }
+.dict-popup[data-type="preposition"] .dict-word { color: #a55a1a; }
+.dict-popup[data-type="preposition"] .dict-meaning { background: #fff0e0; color: #a55a1a; }
+.dict-popup[data-type="preposition"] .dict-summary-usage { background: #fff5eb; border: 1px solid #ffd4b3; border-right: 3px solid #e08a3a; color: #7a4210; }
+.dict-popup[data-type="preposition"] .dict-summary-usage .summary-label { color: #e08a3a; }
+.dict-popup[data-type="article"] .dict-header { background: linear-gradient(135deg, #d4f0e4, #b8e6d2); border-bottom-color: #9edcc0; }
+.dict-popup[data-type="article"] .dict-type-label { background: #3a9a6a; color: #fff; border-color: transparent; }
+.dict-popup[data-type="article"] .dict-word { color: #1f6a45; }
+.dict-popup[data-type="article"] .dict-meaning { background: #e6f7ee; color: #1f6a45; }
+.dict-popup[data-type="article"] .dict-summary-usage { background: #f0faf5; border: 1px solid #b8e6d2; border-right: 3px solid #3a9a6a; color: #1a5035; }
+.dict-popup[data-type="article"] .dict-summary-usage .summary-label { color: #3a9a6a; }
+.dict-popup[data-type="word"] .dict-summary-note { background: var(--surface-2); border: 1px solid var(--border); color: var(--text); }
+.dict-popup[data-type="word"] .dict-summary-note .summary-label { color: var(--primary-dark); }
+.dict-popup[data-type="form"] .dict-header { background: var(--primary-soft); border-bottom-color: #c7dfd6; }
+.dict-popup[data-type="form"] .dict-type-label { background: var(--primary); color: #fff; border-color: transparent; }
+.dict-popup[data-type="form"] .dict-word { font-size: 22px; }
+.dict-popup[data-type="loading"] .dict-header { background: var(--surface-2); }
+.dict-loading { text-align: center; color: var(--text-soft); padding: 24px 0; font-size: 14px; }
+.dict-loading::after { content: ''; display: inline-block; width: 14px; height: 14px; border: 2px solid var(--border); border-top-color: var(--primary); border-radius: 50%; margin-inline-start: 8px; vertical-align: middle; animation: spin .7s linear infinite; }
+.dict-field-label { display: block; font-size: 12.5px; font-weight: 700; color: var(--text-soft); margin-bottom: 4px; margin-top: 10px; }
+.dict-body .input { margin-bottom: 6px; }
+.btn-dict-edit { background: var(--surface-2); color: var(--text-soft); border: 1px solid var(--border); padding: 9px 14px; border-radius: 10px; font-family: inherit; font-size: 12.5px; font-weight: 700; cursor: pointer; width: 100%; margin-top: 4px; transition: background .15s ease; }
+.btn-dict-edit:hover { background: var(--border); }
+.verb-conj-block { background: #f0f4ff; border: 1px solid #c7d9ff; border-radius: var(--radius-sm); padding: 12px 14px; margin-bottom: 10px; }
+.verb-section-label { font-size: 12.5px; font-weight: 800; color: #4a6ee0; margin-bottom: 8px; display: flex; align-items: center; gap: 6px; }
+.verb-conj-table { display: flex; flex-direction: column; gap: 4px; }
+.verb-conj-row { display: flex; justify-content: space-between; align-items: center; padding: 7px 11px; background: #fff; border-radius: 6px; font-size: 13.5px; border: 1.5px solid transparent; transition: border-color .2s ease, background .2s ease; }
+.verb-conj-row.active { background: #e0ecff; border-color: #4a6ee0; font-weight: 800; }
+.verb-pronoun { color: var(--text-soft); font-size: 12px; min-width: 55px; font-weight: 600; }
+.verb-form { font-family: "Georgia", serif; font-weight: 600; color: #2a4cb5; direction: ltr; }
+.verb-reflexive-block { background: #f5f0ff; border: 1px solid #d8ccf0; border-radius: var(--radius-sm); padding: 12px 14px; margin-top: 10px; }
+.verb-reflexive-block .verb-section-label { color: #7c4dcc; }
+.verb-reflexive-meaning { font-size: 13px; color: #5a3a99; margin-bottom: 8px; font-weight: 600; }
+.verb-reflexive-block .verb-conj-row.active { background: #ede5ff; border-color: #7c4dcc; }
+.verb-tense-block { background: #f0f4ff; border: 1px solid #c7d9ff; border-radius: var(--radius-sm); padding: 12px 14px; margin-bottom: 10px; transition: border-color .2s ease, box-shadow .2s ease; }
+.verb-tense-block:last-child { margin-bottom: 0; }
+.verb-tense-block.has-match { border-color: #4a6ee0; box-shadow: 0 0 0 2px rgba(74,110,224,.15); }
+.verb-tense-label { font-size: 12.5px; font-weight: 800; color: #4a6ee0; margin-bottom: 8px; display: flex; align-items: center; gap: 6px; }
+.verb-tense-chips { display: flex; flex-wrap: wrap; gap: 5px; }
+.verb-form-chip { background: #fff; border: 1.5px solid #d0dff5; border-radius: 8px; padding: 4px 9px; font-family: "Georgia", serif; font-size: 13px; font-weight: 600; color: #2a4cb5; direction: ltr; transition: all .15s ease; }
+.verb-form-chip.active { background: #4a6ee0; border-color: #4a6ee0; color: #fff; font-weight: 800; box-shadow: 0 2px 8px rgba(74,110,224,.3); transform: scale(1.05); }
+.confirm-overlay { position: fixed; inset: 0; z-index: 150; background: rgba(20,30,28,.45); backdrop-filter: blur(3px); display: none; align-items: center; justify-content: center; padding: 20px; }
+.confirm-overlay.is-open { display: flex; }
+.confirm-box { background: var(--surface); border-radius: var(--radius-lg); padding: 22px 20px; max-width: 340px; width: 100%; text-align: center; box-shadow: var(--shadow-lg); animation: slideUp .25s ease; }
+.confirm-msg { font-size: 15px; line-height: 1.6; margin-bottom: 18px; }
+.confirm-actions { display: flex; gap: 8px; }
+.confirm-actions .btn { flex: 1; padding: 11px; font-size: 14px; }
+.stats-box { background: var(--surface); border-radius: var(--radius-lg); max-width: 460px; width: 100%; max-height: 90vh; overflow-y: auto; box-shadow: var(--shadow-lg); animation: slideUp .25s ease; }
+.stats-header { display: flex; align-items: center; justify-content: space-between; padding: 14px 18px; border-bottom: 1px solid var(--border); background: var(--surface-2); border-radius: var(--radius-lg) var(--radius-lg) 0 0; position: sticky; top: 0; z-index: 2; }
+.stats-body { padding: 18px; }
+.stats-mini { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 16px; }
+.stats-mini-item { background: var(--surface-2); border-radius: 10px; padding: 10px; text-align: center; border: 1px solid var(--border); }
+.stats-mini-item .v { font-size: 20px; font-weight: 800; color: var(--primary-dark); }
+.stats-mini-item .l { font-size: 11.5px; color: var(--text-soft); }
+.mastery-bar { display: flex; height: 22px; border-radius: 11px; overflow: hidden; margin: 10px 0 6px; background: var(--border); }
+.mastery-seg { transition: width .3s ease; min-width: 2px; }
+.mastery-legend { display: flex; flex-wrap: wrap; gap: 10px; font-size: 11.5px; margin-top: 8px; }
+.mastery-legend span { display: flex; align-items: center; gap: 4px; }
+.mastery-dot { width: 10px; height: 10px; border-radius: 50%; display: inline-block; }
+.period-nav { display: flex; align-items: center; justify-content: space-between; gap: 6px; margin: 12px 0; flex-wrap: wrap; }
+.period-tabs { display: flex; gap: 4px; flex: 1; justify-content: center; }
+.period-btn { border: 1px solid var(--border); background: var(--surface-2); padding: 6px 10px; border-radius: 8px; font-size: 12px; font-weight: 700; cursor: pointer; font-family: inherit; }
+.period-btn:disabled { opacity: .35; cursor: not-allowed; }
+.period-btn.active { background: var(--primary); color: white; border-color: var(--primary); }
+.period-arrows { display: flex; gap: 4px; }
+.period-custom { display: flex; gap: 6px; align-items: center; margin: 8px 0; font-size: 12px; }
+.period-custom input { padding: 6px; font-size: 12px; margin: 0; }
+.chart-wrap { display: flex; align-items: flex-end; gap: 2px; height: 100px; padding: 10px 6px; background: var(--surface-2); border-radius: 8px; border: 1px solid var(--border); }
+.chart-bar { flex: 1; background: var(--primary); border-radius: 3px 3px 0 0; min-height: 2px; transition: height .3s ease; cursor: pointer; }
+.chart-bar:hover { background: var(--primary-dark); }
+.chart-labels { display: flex; justify-content: space-between; font-size: 10px; color: var(--text-soft); margin-top: 4px; }
+.activity-circles { display: grid; grid-template-columns: repeat(7, 1fr); gap: 4px; margin: 12px 0; }
+.activity-circle { aspect-ratio: 1; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 10px; background: var(--surface-2); border: 1px solid var(--border); color: var(--text-soft); }
+.activity-circle.done { background: var(--easy); color: white; border-color: var(--easy); font-weight: 800; }
+.activity-circle.shield { background: #e8f1f8; color: #3a6a92; border-color: transparent; font-weight: 800; }
+.activity-circle.today { outline: 2px solid var(--primary); outline-offset: 2px; }
+.rehab-check { display: flex; align-items: center; gap: 8px; margin-bottom: 8px; padding-bottom: 8px; border-bottom: 1px dashed var(--border); }
+.rehab-check input { width: 18px; height: 18px; cursor: pointer; }
+.rehab-check label { font-size: 12.5px; color: var(--text-soft); cursor: pointer; }
+.rehab-selection-bar { display: flex; align-items: center; justify-content: space-between; padding: 12px 14px; background: var(--primary-soft); border-radius: var(--radius); margin-bottom: 12px; gap: 8px; }
+.rehab-selection-bar .info { font-size: 13px; font-weight: 700; color: var(--primary-dark); }
+.rehab-word-picker { direction: ltr; text-align: left; font-family: "Georgia", serif; font-size: 20px; line-height: 2; padding: 14px; background: var(--surface-2); border-radius: 12px; }
+.rehab-word-picker .word-pick { cursor: pointer; padding: 2px 5px; border-radius: 6px; transition: background .15s, color .15s; display: inline-block; }
+.rehab-word-picker .word-pick.selected { background: var(--primary); color: white; }
+.scan-box { background: var(--surface); border-radius: var(--radius-lg); max-width: 520px; width: 100%; max-height: 90vh; overflow-y: auto; box-shadow: var(--shadow-lg); animation: slideUp .25s ease; }
+.scan-header { display: flex; align-items: center; justify-content: space-between; padding: 14px 18px; border-bottom: 1px solid var(--border); background: var(--surface-2); border-radius: var(--radius-lg) var(--radius-lg) 0 0; position: sticky; top: 0; z-index: 2; }
+.scan-body { padding: 14px 18px; }
+.scan-section-title { font-size: 13.5px; font-weight: 800; margin: 12px 0 8px; display: flex; align-items: center; gap: 6px; }
+.scan-list { max-height: 220px; overflow-y: auto; }
+.scan-item { padding: 10px 12px; border-radius: 8px; background: var(--surface-2); margin-bottom: 6px; font-size: 12.5px; border: 1px solid var(--border); }
+.scan-item-it { direction: ltr; text-align: left; font-family: Georgia, serif; font-size: 13.5px; font-weight: 700; margin-bottom: 2px; }
+.scan-item-ar { color: var(--text-soft); font-size: 12px; margin-bottom: 4px; }
+.scan-missing { color: var(--hard); font-size: 11.5px; font-weight: 700; }
+.scan-passed-badge { display: inline-block; background: var(--easy-soft); color: #2c8159; padding: 2px 8px; border-radius: 999px; font-size: 11px; font-weight: 700; }
+.toast { position: fixed; bottom: 24px; left: 50%; transform: translateX(-50%) translateY(20px); background: #23302c; color: #fff; padding: 10px 18px; border-radius: 999px; font-size: 13.5px; font-weight: 600; z-index: 200; opacity: 0; pointer-events: none; transition: opacity .25s ease, transform .25s ease; max-width: 88vw; text-align: center; }
+.toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+.toast.ok { background: var(--easy); }
+.toast.err { background: var(--hard); }
+.toast.warn { background: var(--medium); color: #3a2c05; }
+</style>
+</head>
+<body>
+<div id="bootScreen" class="boot-screen">
+  <div class="boot-logo"><span class="brand-dot"></span><h1>Imparo</h1></div>
+  <div class="boot-spinner"></div>
+  <p class="boot-text" id="bootText">جاري التحميل…</p>
+</div>
+<div id="errorScreen" class="error-screen" hidden>
+  <div class="error-icon">⚠️</div>
+  <h2>تعذّر تشغيل التطبيق</h2>
+  <p id="errorMessage"></p>
+  <button class="btn btn-primary" onclick="location.reload()">إعادة المحاولة</button>
+</div>
+<div class="app" id="appRoot" hidden>
+  <header class="app-header">
+    <div class="brand" id="brandLogo" title="إحصائيات Imparo">
+      <span class="brand-dot"></span><h1>Imparo</h1>
+    </div>
+    <div class="header-meta">
+      <button class="btn-icon" id="btnScan" style="font-size:16px;" title="فحص القاموس">🔍</button>
+      <span class="sync-dot" id="syncDot" title="متصل بـ Firebase"></span>
+      <div class="streak-badge" id="streakBadge" title="السلسلة والدروع">
+        <span>🔥</span><span id="streakValue">0</span>
+        <span class="shield-count">🛡️</span><span id="shieldValue" class="shield-count">0</span>
+      </div>
+    </div>
+  </header>
+  <main class="app-main">
+    <section id="view-dashboard" class="view is-active">
+      <div class="mode-tabs">
+        <button class="mode-tab active" data-mode="it">
+          <span>🇮🇹 الإيطالية</span>
+          <span class="mode-tab-badge" id="tabItCount">0</span>
+        </button>
+        <button class="mode-tab" data-mode="ar">
+          <span>🇸🇦 العربية</span>
+          <span class="mode-tab-badge" id="tabArCount">0</span>
+        </button>
+      </div>
+      <div id="panel-italian">
+        <div class="stats-grid">
+          <div class="stat-card"><div class="stat-value" id="statDue">0</div><div class="stat-label">مستحقة اليوم</div></div>
+          <div class="stat-card"><div class="stat-value" id="statReviewed">0</div><div class="stat-label">تمت مراجعتها</div></div>
+          <div class="stat-card"><div class="stat-value" id="statMistakes">0</div><div class="stat-label">جمل صعبة</div></div>
+          <div class="stat-card"><div class="stat-value" id="statFrozen">0</div><div class="stat-label">مجمّدة</div></div>
+        </div>
+        <button class="btn btn-primary btn-hero" id="btnStartReview">
+          <span class="btn-hero-label">ابدأ المراجعة اليومية</span>
+          <span class="btn-hero-count" id="heroCount">0</span>
+        </button>
+        <button class="btn btn-secondary btn-starred" id="btnStartStarredReview">
+          <span>⭐ مراجعة المميزة اليوم</span>
+          <span class="btn-hero-count" id="starredDueCount" style="background:rgba(240,165,0,.15); color:#a77a00;">0</span>
+        </button>
+        <div class="card quick-add">
+          <h3 class="section-title">➕ إضافة سريعة</h3>
+          <input type="text" id="inputItalian" class="input" placeholder="الجملة الإيطالية…" dir="ltr" autocomplete="off" />
+          <input type="text" id="inputArabic" class="input" placeholder="الترجمة العربية…" autocomplete="off" />
+          <button class="btn btn-secondary" id="btnQuickAdd">إضافة جملة إلى السحابة</button>
+        </div>
+        <div class="lists-nav">
+          <button class="list-btn" data-list="today"><span class="list-icon">📅</span><span class="list-text">المراجعة اليومية</span><span class="list-count" id="navTodayCount">0</span></button>
+          <button class="list-btn" data-list="starred"><span class="list-icon">⭐</span><span class="list-text">الجمل المميزة</span><span class="list-count" id="navStarredCount">0</span></button>
+          <button class="list-btn" data-list="mistakes"><span class="list-icon">⚠️</span><span class="list-text">الجمل الصعبة</span><span class="list-count" id="navMistakesCount">0</span></button>
+          <button class="list-btn" data-list="rehab"><span class="list-icon">🎯</span><span class="list-text">قائمة التأهيل</span><span class="list-count" id="navRehabCount">0</span></button>
+          <button class="list-btn" data-list="frozen"><span class="list-icon">❄️</span><span class="list-text">المجمّدة</span><span class="list-count" id="navFrozenCount">0</span></button>
+          <button class="list-btn" data-list="all"><span class="list-icon">📚</span><span class="list-text">كل الجمل</span><span class="list-count" id="navAllCount">0</span></button>
+        </div>
+        <div class="card future-card" style="margin-top:16px;">
+          <h3 class="section-title">📅 الأيام القادمة (معاينة مبكرة)</h3>
+          <div class="future-grid" id="futureGrid"></div>
+        </div>
+      </div>
+      <div id="panel-arabic" hidden>
+        <div class="stats-grid">
+          <div class="stat-card"><div class="stat-value" id="arStatDue">0</div><div class="stat-label">مستحقة عربياً</div></div>
+          <div class="stat-card"><div class="stat-value" id="arStatReviewed">0</div><div class="stat-label">راجعت اليوم</div></div>
+          <div class="stat-card"><div class="stat-value" id="arStatMistakes">0</div><div class="stat-label">جمل صعبة عربي</div></div>
+          <div class="stat-card"><div class="stat-value" id="arStatCaptive">0</div><div class="stat-label">🔒 حبيسة</div></div>
+        </div>
+        <button class="btn btn-primary btn-hero" id="btnStartArReview">
+          <span class="btn-hero-label">🇸🇦 ابدأ المراجعة العربية</span>
+          <span class="btn-hero-count" id="arHeroCount">0</span>
+        </button>
+        <button class="btn btn-secondary btn-starred" id="btnStartArStarredReview">
+          <span>⭐ مراجعة المميزة (عربي)</span>
+          <span class="btn-hero-count" id="arStarredDueCount" style="background:rgba(240,165,0,.15); color:#a77a00;">0</span>
+        </button>
+        <div class="lists-nav">
+          <button class="list-btn" data-list="ar-today"><span class="list-icon">📅</span><span class="list-text">المراجعة العربية اليوم</span><span class="list-count" id="arNavTodayCount">0</span></button>
+          <button class="list-btn" data-list="ar-starred"><span class="list-icon">⭐</span><span class="list-text">المميزة عربي</span><span class="list-count" id="arNavStarredCount">0</span></button>
+          <button class="list-btn" data-list="ar-mistakes"><span class="list-icon">⚠️</span><span class="list-text">الجمل الصعبة عربي</span><span class="list-count" id="arNavMistakesCount">0</span></button>
+          <button class="list-btn" data-list="captive"><span class="list-icon">🔒</span><span class="list-text">الجمل الحبيسة</span><span class="list-count" id="arNavCaptiveCount">0</span></button>
+          <button class="list-btn" data-list="ar-eligible"><span class="list-icon">📚</span><span class="list-text">كل المؤهلة للعربي</span><span class="list-count" id="arNavEligibleCount">0</span></button>
+        </div>
+        <div class="card future-card" style="margin-top:16px;">
+          <h3 class="section-title">📅 الأيام القادمة — عربي</h3>
+          <div class="future-grid" id="arFutureGrid"></div>
+        </div>
+      </div>
+    </section>
+    <section id="view-review" class="view">
+      <div class="review-header">
+        <button class="btn-icon" id="btnExitReview" aria-label="خروج">✕</button>
+        <div class="review-progress">
+          <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+          <span id="progressText">0 / 0</span>
+        </div>
+        <button class="btn-icon undo-btn" id="btnUndo" title="تراجع عن آخر تقييم" aria-label="تراجع">↩️</button>
+        <button class="btn-icon skip-header-btn" id="btnSkipHeader" title="تخطي البطاقة" aria-label="تخطي">⏭️</button>
+        <button class="btn-icon star-btn" id="btnStarCurrent" title="تمييز البطاقة" aria-label="تمييز">☆</button>
+      </div>
+      <div class="card-stage">
+        <div class="flip-card" id="flipCard">
+          <div class="flip-card-inner">
+            <div class="flip-face flip-front">
+              <div class="sentence-it" id="frontItalian"></div>
+              <div class="sentence-ar" id="frontArabic" style="display:none;"></div>
+              <div class="word-train-points" id="wordPoints" style="display:none;"></div>
+              <div class="speak-row" id="frontSpeakRow" style="display:none;">
+                <button class="btn-speak" id="btnSpeakFront" title="نطق">🔊</button>
+                <button class="btn-speak slow" id="btnSpeakFrontSlow" title="نطق بطيء">🐢</button>
+              </div>
+              <div class="hint" id="frontHint">اضغط لكشف الترجمة</div>
+            </div>
+            <div class="flip-face flip-back">
+              <div class="sentence-it" id="backItalian" style="display:none;"></div>
+              <div class="sentence-ar" id="backArabic" style="display:none;"></div>
+              <div class="speak-row" id="backSpeakRow" style="display:none;">
+                <button class="btn-speak" id="btnSpeakBack" title="نطق">🔊</button>
+                <button class="btn-speak slow" id="btnSpeakBackSlow" title="نطق بطيء">🐢</button>
+              </div>
+              <div class="hint" id="backHint">قيّم مستوى صعوبة البطاقة</div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="rating-row" id="ratingRow"></div>
+    </section>
+    <section id="view-summary" class="view">
+      <div class="summary-emoji">🎉</div>
+      <h2 class="summary-title">أحسنت!</h2>
+      <p class="summary-sub" id="summarySub">أكملت مراجعة اليوم</p>
+      <div class="summary-stats" id="summaryStats"></div>
+      <button class="btn btn-secondary" id="btnReviewHard" style="margin-bottom:10px; display:none;">🔁 أعد مراجعة الأصعب</button>
+      <button class="btn btn-primary" id="btnBackHome">العودة للرئيسية</button>
+    </section>
+    <section id="view-list" class="view">
+      <div class="list-header">
+        <button class="btn-icon" id="btnBackList" aria-label="رجوع">←</button>
+        <h2 id="listTitle">القائمة</h2>
+      </div>
+      <div class="search-bar">
+        <span class="search-icon">🔍</span>
+        <input type="text" id="listSearch" class="input" placeholder="بحث في الإيطالية أو العربية…" autocomplete="off" />
+      </div>
+      <div class="list-actions" id="listActions"></div>
+      <div class="list-content" id="listContent"></div>
+    </section>
+  </main>
+  <div class="popup-overlay" id="popupOverlay">
+    <div class="popup" id="popupDict"></div>
+  </div>
+  <div class="confirm-overlay" id="confirmOverlay">
+    <div class="confirm-box">
+      <div class="confirm-msg" id="confirmMessage">هل أنت متأكد؟</div>
+      <div class="confirm-actions">
+        <button class="btn btn-secondary" id="confirmNo">إلغاء</button>
+        <button class="btn btn-primary" id="confirmYes">تأكيد</button>
+      </div>
+    </div>
+  </div>
+  <div class="popup-overlay" id="statsOverlay">
+    <div class="stats-box" id="statsBox"></div>
+  </div>
+  <div class="popup-overlay" id="streakOverlay">
+    <div class="stats-box" id="streakBox"></div>
+  </div>
+  <div class="popup-overlay" id="scanOverlay">
+    <div class="scan-box" id="scanBox"></div>
+  </div>
+  <div class="toast" id="toast"></div>
+</div>
+<script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore-compat.js"></script>
+<script>
+(function () {
+  'use strict';
+  const FIREBASE_CONFIG = {
+    apiKey: "AIzaSyAViYDMBtjyUz8OrqlYQ2JmLroYNacEsGw",
+    authDomain: "a222-912ce.firebaseapp.com",
+    projectId: "a222-912ce",
+    storageBucket: "a222-912ce.firebasestorage.app",
+    messagingSenderId: "195818872560",
+    appId: "1:195818872560:web:e6e490067246a47f1b6c35"
+  };
+  const USER_ID = "ahmed_imparo_53eea_x7k9m2p4q8w3_admin";
+
+  /* Accent-sensitive base words — used to prevent stripped-index collisions */
+  const ACCENT_SENSITIVE_BASE = new Set(['e', 'da', 'la', 'si', 'ne', 'se', 'te', 'di', 'li']);
+
+  const SRS = (function () {
+    const REVIEW_HOUR = 10;
+    const MEDIUM_DAYS = 2;
+    const MEDIUM_STREAK_MAX = 4;
+    function startOfReviewDay(now = new Date()) {
+      const d = new Date(now);
+      if (d.getHours() < REVIEW_HOUR) d.setDate(d.getDate() - 1);
+      d.setHours(0, 0, 0, 0);
+      return d;
+    }
+    function reviewDayKey(now = new Date()) {
+      const d = startOfReviewDay(now);
+      return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
+    }
+    function scheduleIn(daysAhead, now = new Date()) {
+      const d = new Date(now);
+      if (d.getHours() < REVIEW_HOUR) d.setDate(d.getDate() - 1);
+      d.setHours(0, 0, 0, 0);
+      d.setDate(d.getDate() + daysAhead);
+      d.setHours(REVIEW_HOUR, 0, 0, 0);
+      return d.getTime();
+    }
+    function itDaysForStreak(streak) {
+      if (streak <= 4) return 7;
+      if (streak === 5) return 30;
+      if (streak < 16) return 60;
+      if (streak < 32) return 120;
+      if (streak < 64) return 240;
+      return 365;
+    }
+    function arDaysForStreak(streak) {
+      if (streak <= 4) return 7;
+      if (streak === 5) return 60;
+      if (streak === 6) return 120;
+      if (streak === 7) return 240;
+      return 365;
+    }
+    function isDue(s, now = Date.now()) {
+      if (!s) return false;
+      if (s.is_frozen) return false;
+      if (s.in_mistake_bank) return false;
+      if (s.in_rehab) return false;
+      return (s.next_review || 0) <= now;
+    }
+    function applyEasy(s, now = new Date()) {
+      const cur = s.easy_streak || 0;
+      const streak = cur >= 5 ? cur : cur + 1;
+      const days = itDaysForStreak(streak);
+      return { next_review: scheduleIn(days, now), easy_streak: streak, medium_streak: 0, in_mistake_bank: false, last_reviewed: now.getTime(), ar_multiplied_this_cycle: false };
+    }
+    function applyMedium(s, now = new Date()) {
+      const mStreak = Math.min((s.medium_streak || 0) + 1, MEDIUM_STREAK_MAX);
+      return { next_review: scheduleIn(MEDIUM_DAYS, now), medium_streak: mStreak, easy_streak: 0, in_mistake_bank: false, last_reviewed: now.getTime(), ar_easy_streak: 0, ar_medium_streak: 0, ar_in_mistake_bank: false, ar_multiplied_this_cycle: false, ar_next_review: 0, ar_last_reviewed: null };
+    }
+    function applyHard(s, now = new Date()) {
+      return { next_review: scheduleIn(1, now), easy_streak: 0, medium_streak: 0, in_mistake_bank: true, last_reviewed: now.getTime(), ar_easy_streak: 0, ar_medium_streak: 0, ar_in_mistake_bank: false, ar_multiplied_this_cycle: false, ar_next_review: 0, ar_last_reviewed: null };
+    }
+    function applyCorrectFromMistakes(s, now = new Date()) { return { next_review: scheduleIn(1, now), in_mistake_bank: false, easy_streak: 0, medium_streak: 0, last_reviewed: now.getTime() }; }
+    function applyWrongFromMistakes(s, now = new Date()) { return { next_review: scheduleIn(1, now), easy_streak: 0, medium_streak: 0, in_mistake_bank: true, last_reviewed: now.getTime() }; }
+    function isArabicEligible(s) {
+      if (!s) return false;
+      if (s.is_frozen) return false;
+      if (s.in_mistake_bank) return false;
+      if (s.in_rehab) return false;
+      return (s.easy_streak || 0) >= 4;
+    }
+    function isCaptive(s, now = Date.now()) { return isArabicEligible(s) && (s.next_review || 0) <= now; }
+    function isArabicDue(s, now = Date.now()) { return isArabicEligible(s) && !isCaptive(s, now) && !s.ar_in_mistake_bank && (s.ar_next_review || 0) <= now; }
+    function applyArEasy(s, now = new Date()) {
+      const streak = (s.ar_easy_streak || 0) + 1;
+      const days = arDaysForStreak(streak);
+      const patch = { ar_next_review: scheduleIn(days, now), ar_easy_streak: streak, ar_medium_streak: 0, ar_in_mistake_bank: false, ar_last_reviewed: now.getTime() };
+      if (!s.ar_multiplied_this_cycle) {
+        const curIt = s.easy_streak || 4;
+        const newIt = Math.min(curIt * 2, 64);
+        const itDays = itDaysForStreak(newIt);
+        const baseNow = s.last_reviewed ? new Date(s.last_reviewed) : now;
+        patch.easy_streak = newIt;
+        patch.next_review = scheduleIn(itDays, baseNow);
+        patch.ar_multiplied_this_cycle = true;
+      }
+      return patch;
+    }
+    function applyArMedium(s, now = new Date()) {
+      return { ar_next_review: scheduleIn(2, now), ar_medium_streak: Math.min((s.ar_medium_streak || 0) + 1, 4), ar_easy_streak: 0, ar_in_mistake_bank: false, ar_last_reviewed: now.getTime() };
+    }
+    function applyArHard(s, now = new Date()) {
+      return { ar_next_review: scheduleIn(1, now), ar_easy_streak: 0, ar_medium_streak: 0, ar_in_mistake_bank: true, ar_last_reviewed: now.getTime() };
+    }
+    return { REVIEW_HOUR, startOfReviewDay, reviewDayKey, scheduleIn, itDaysForStreak, arDaysForStreak, isDue, applyEasy, applyMedium, applyHard, applyCorrectFromMistakes, applyWrongFromMistakes, isArabicEligible, isCaptive, isArabicDue, applyArEasy, applyArMedium, applyArHard };
+  })();
+
+  const Speech = (function () {
+    const supported = 'speechSynthesis' in window;
+    let voices = [], voicesReady = false, fallbackHandler = null, warnedOnce = false, cachedVoice = null;
+    function loadVoices() {
+      if (!supported) return;
+      try { voices = window.speechSynthesis.getVoices() || []; voicesReady = voices.length > 0; cachedVoice = null; } catch (err) { console.warn('[Speech] loadVoices:', err); }
+    }
+    if (supported) { loadVoices(); window.speechSynthesis.onvoiceschanged = loadVoices; setTimeout(loadVoices, 300); setTimeout(loadVoices, 1200); }
+    function pickItalianVoice() {
+      if (cachedVoice) return cachedVoice;
+      if (!voicesReady) loadVoices();
+      let v = voices.find(x => (x.lang || '').replace('_', '-').toLowerCase() === 'it-it');
+      if (v) return (cachedVoice = { voice: v, tier: 'exact' });
+      v = voices.find(x => /^it([-_]|$)/i.test(x.lang || ''));
+      if (v) return (cachedVoice = { voice: v, tier: 'italian' });
+      v = voices.find(x => /ital/i.test(x.name || ''));
+      if (v) return (cachedVoice = { voice: v, tier: 'name-based' });
+      return (cachedVoice = { voice: null, tier: 'none' });
+    }
+    function speak(text, rate) {
+      if (!text || !text.trim()) return;
+      if (!supported) { notifyFallback('هذا المتصفح لا يدعم النطق.'); return; }
+      try {
+        window.speechSynthesis.cancel();
+        const u = new SpeechSynthesisUtterance(text);
+        const pick = pickItalianVoice();
+        if (pick.voice) { u.voice = pick.voice; u.lang = pick.voice.lang || 'it-IT'; }
+        else { u.lang = 'it-IT'; if (!warnedOnce) { warnedOnce = true; notifyFallback('لا يتوفر صوت إيطالي — سيُستخدم الصوت الافتراضي.'); } }
+        u.rate = rate || 0.9; u.pitch = 1; u.volume = 1;
+        u.onerror = (e) => console.warn('[Speech] error:', e.error || e);
+        window.speechSynthesis.speak(u);
+      } catch (err) { console.warn('[Speech] speak:', err); notifyFallback('تعذّر تشغيل النطق.'); }
+    }
+    function speakSlow(text) { speak(text, 0.6); }
+    function notifyFallback(msg) { if (typeof fallbackHandler === 'function') { try { fallbackHandler(msg); } catch(_){} } }
+    function setFallbackHandler(fn) { fallbackHandler = fn; }
+    function cancel() { if (supported) { try { window.speechSynthesis.cancel(); } catch(_){} } }
+    return { speak, speakSlow, setFallbackHandler, cancel };
+  })();
+
+  const Store = (function () {
+    let db = null, uid = null, ready = false;
+    function ensureReady() { if (!ready) throw new Error('Store غير مهيأ.'); }
+    async function init(onStatus) {
+      if (!window.firebase) throw new Error('Firebase غير محمّل.');
+      if (!FIREBASE_CONFIG.apiKey || /^YOUR_/.test(FIREBASE_CONFIG.apiKey)) throw new Error('اضبط مفاتيح Firebase.');
+      if (!USER_ID || USER_ID.length < 8) throw new Error('USER_ID غير صالح.');
+      if (onStatus) onStatus('جارٍ الاتصال بقاعدة البيانات…');
+      if (!firebase.apps.length) firebase.initializeApp(FIREBASE_CONFIG);
+      db = firebase.firestore(); uid = USER_ID; ready = true;
+      try { await db.enablePersistence({ synchronizeTabs: true }); } catch (e) { console.warn('[Store] persistence:', e.code || e.message); }
+      if (onStatus) onStatus('جارٍ التحقق من المسار…');
+      try { await db.collection('users').doc(uid).get(); } catch (err) { throw new Error('فشل الوصول للقاعدة [' + (err.code || 'unknown') + ']: ' + (err.message || 'تحقق من القواعد')); }
+      console.info('[Store] جاهز. USER_ID =', uid);
+      return uid;
+    }
+    function userRef() { ensureReady(); return db.collection('users').doc(uid); }
+    function sentencesCol() { ensureReady(); return userRef().collection('sentences'); }
+    function dictCol() { ensureReady(); return userRef().collection('dictionary'); }
+    function verbsCol() { ensureReady(); return userRef().collection('verbs'); }
+    const defaultUser = () => ({ streak: 0, last_review_day: null, reviewed_today: 0, reviewed_day_key: null, shields: 0, activity_log: {}, best_streak: 0, total_reviews: 0, daily_stats: {}, created_at: Date.now(), updated_at: Date.now() });
+    async function loadUser() {
+      ensureReady();
+      const ref = userRef(); const snap = await ref.get();
+      if (!snap.exists) { const d = defaultUser(); await ref.set(d, { merge: true }); return d; }
+      return Object.assign(defaultUser(), snap.data());
+    }
+    async function saveUser(patch) { ensureReady(); await userRef().set(Object.assign({}, patch, { updated_at: Date.now() }), { merge: true }); }
+    async function deleteUserFields(fields) { ensureReady(); await userRef().update(fields); }
+    async function loadSentences() { ensureReady(); const snap = await sentencesCol().get(); return snap.docs.map(d => Object.assign({ id: d.id }, d.data())); }
+    async function addSentence(data) { ensureReady(); const ref = await sentencesCol().add(Object.assign({}, data)); return Object.assign({ id: ref.id }, data); }
+    async function updateSentence(id, patch) { ensureReady(); await sentencesCol().doc(id).set(patch, { merge: true }); }
+    async function deleteSentence(id) { ensureReady(); await sentencesCol().doc(id).delete(); }
+    // normalizeKey: strip diacritics + unify curly apostrophe (’) to straight (') + remove non-letters
+    function normalizeKey(word) {
+      return String(word || '').toLowerCase()
+        .normalize('NFD').replace(/[\u0300-\u036f]/g, '')
+        .replace(/’/g, "'")
+        .replace(/[^\p{L}']/gu, '')
+        .trim();
+    }
+    // exactKey: preserve diacritics + unify curly apostrophe (’) to straight (') + remove non-letters
+    function exactKey(word) {
+      return String(word || '').toLowerCase()
+        .replace(/’/g, "'")
+        .replace(/[^\p{L}']/gu, '')
+        .trim();
+    }
+    async function loadDictionary() { ensureReady(); const snap = await dictCol().get(); const dict = {}; snap.docs.forEach(d => { dict[d.id] = Object.assign({ id: d.id }, d.data() || {}); }); return dict; }
+    async function loadVerbs() { ensureReady(); const snap = await verbsCol().get(); return snap.docs.map(d => Object.assign({ id: d.id }, d.data() || {})); }
+    async function getDictionaryEntry(key) { ensureReady(); const snap = await dictCol().doc(key).get(); return snap.exists ? Object.assign({ id: snap.id }, snap.data()) : null; }
+    async function saveDictionaryEntry(word, entry) { ensureReady(); if (!word) return; const key = exactKey(word); await dictCol().doc(key).set(Object.assign({}, entry, { updated_at: Date.now() }), { merge: true }); }
+    function getUid() { return uid; }
+    return { init, loadUser, saveUser, deleteUserFields, loadSentences, addSentence, updateSentence, deleteSentence, loadDictionary, loadVerbs, getDictionaryEntry, saveDictionaryEntry, normalizeKey, exactKey, getUid };
+  })();
+
+  /* Detect accent-sensitive forms (è, dà, ...) whose stripped base collides with common words */
+  function isAccentSensitiveForm(form) {
+    if (!form) return false;
+    const exact = Store.exactKey(form);
+    const norm = Store.normalizeKey(form);
+    return exact !== norm && ACCENT_SENSITIVE_BASE.has(norm);
+  }
+
+  const state = {
+    user: null, sentences: [], dict: {}, sentencesById: new Map(), verbs: [], verbFormsIndex: new Map(),
+    queue: [], initialQueue: [], ratedCount: 0, skippedCount: 0, skipCounts: new Map(),
+    flipped: false, session: { easy: 0, medium: 0, hard: 0, skip: 0 },
+    listMode: null, busy: false, dashboardMode: 'it', reviewMode: 'it', reviewType: 'daily-it',
+    lastRated: null, listFilter: '', rehabWords: [], rehabSentences: [], rehabSelectedIds: new Set(),
+    statsPeriod: { mode: 'week', offset: 0 }, statsCustomFrom: '', statsCustomTo: '',
+    scanResult: null, confirmActive: false
+  };
+
+  const $ = sel => document.querySelector(sel);
+  const $$ = sel => Array.from(document.querySelectorAll(sel));
+  const escapeHtml = s => String(s || '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;');
+
+  let toastTimer = null;
+  function toast(msg, type = 'info') {
+    const el = $('#toast'); if (!el) return;
+    el.textContent = msg;
+    el.className = 'toast show' + (type === 'ok' ? ' ok' : type === 'err' ? ' err' : type === 'warn' ? ' warn' : '');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => el.classList.remove('show'), 2600);
+  }
+  function setSync(s) { const d = $('#syncDot'); if (d) d.className = 'sync-dot ' + (s || ''); }
+  function showView(name) { $$('.view').forEach(v => v.classList.remove('is-active')); const el = document.getElementById('view-' + name); if (el) el.classList.add('is-active'); window.scrollTo({ top: 0, behavior: 'auto' }); }
+
+  function askConfirm(msg) {
+    if (state.confirmActive) return Promise.resolve(false);
+    state.confirmActive = true;
+    return new Promise(resolve => {
+      const overlay = $('#confirmOverlay');
+      $('#confirmMessage').textContent = msg;
+      overlay.classList.add('is-open');
+      const finish = (val) => {
+        overlay.classList.remove('is-open');
+        $('#confirmYes').removeEventListener('click', onYes);
+        $('#confirmNo').removeEventListener('click', onNo);
+        state.confirmActive = false;
+        resolve(val);
+      };
+      const onYes = () => finish(true);
+      const onNo = () => finish(false);
+      $('#confirmYes').addEventListener('click', onYes);
+      $('#confirmNo').addEventListener('click', onNo);
+    });
+  }
+
+  const dueToday = () => state.sentences.filter(s => SRS.isDue(s));
+  const dueTodayAr = () => state.sentences.filter(s => SRS.isArabicDue(s));
+  const mistakesList = () => state.sentences.filter(s => s.in_mistake_bank && !s.is_frozen && !s.in_rehab);
+  const mistakesListAr = () => state.sentences.filter(s => s.ar_in_mistake_bank && !s.is_frozen && !s.in_rehab);
+  const frozenList = () => state.sentences.filter(s => s.is_frozen);
+  const captiveList = () => state.sentences.filter(s => SRS.isCaptive(s));
+  const rehabList = () => state.sentences.filter(s => s.in_rehab);
+  const arEligibleList = () => state.sentences.filter(s => SRS.isArabicEligible(s));
+
+  function getFutureDaySentences(offsetDays) {
+    const start = SRS.startOfReviewDay();
+    start.setDate(start.getDate() + offsetDays);
+    start.setHours(0, 0, 0, 0);
+    const end = new Date(start); end.setDate(end.getDate() + 1);
+    const s = start.getTime(), e = end.getTime();
+    return state.sentences.filter(x => {
+      if (!x || x.is_frozen || x.in_mistake_bank || x.in_rehab) return false;
+      const nr = x.next_review || 0;
+      return nr >= s && nr < e;
+    });
+  }
+  function getFutureDaySentencesAr(offsetDays) {
+    const start = SRS.startOfReviewDay();
+    start.setDate(start.getDate() + offsetDays);
+    start.setHours(0, 0, 0, 0);
+    const end = new Date(start); end.setDate(end.getDate() + 1);
+    const s = start.getTime(), e = end.getTime();
+    return state.sentences.filter(x => {
+      if (!SRS.isArabicEligible(x)) return false;
+      if (x.ar_in_mistake_bank) return false;
+      if (SRS.isCaptive(x)) return false;
+      const nr = x.ar_next_review || 0;
+      return nr >= s && nr < e;
+    });
+  }
+
+  function extractFormsFromVerbSummary(summary) {
+    const forms = new Set();
+    if (!summary) return [];
+    const sections = String(summary).split(/\s*\|\s*|\n+/).filter(Boolean);
+    sections.forEach(section => {
+      const colonIdx = section.indexOf(':');
+      const content = colonIdx >= 0 ? section.substring(colonIdx + 1) : section;
+      content.split(/[,،؛;]/).forEach(chunk => {
+        let text = chunk.trim();
+        if (!text) return;
+        text = text.replace(/^(io|tu|lui\/lei|lui|lei|noi|voi|loro|mi|ti|si|ci|vi)\s+/i, '');
+        const words = text.match(/[\p{Script=Latin}'’]+/gu) || [];
+        if (words.length) {
+          const lastWord = words[words.length - 1];
+          if (lastWord.length > 1 || /^[àèéìòóù]$/i.test(lastWord)) {
+            const k = Store.exactKey(lastWord);
+            if (k) forms.add(k);
+          }
+        }
+      });
+    });
+    return Array.from(forms);
+  }
+
+  function parseVerbSummary(summary) {
+    if (!summary) return [];
+    const sections = String(summary).split(/\s*\|\s*|\n+/).filter(Boolean);
+    const result = [];
+    sections.forEach(section => {
+      const colonIdx = section.indexOf(':');
+      if (colonIdx < 0) {
+        const forms = section.split(/[,،؛;]/).map(s => s.trim()).filter(Boolean);
+        if (forms.length) result.push({ label: 'التصريفات', forms });
+        return;
+      }
+      const label = section.substring(0, colonIdx).trim();
+      const content = section.substring(colonIdx + 1).trim();
+      const forms = content.split(/[,،؛;]/).map(chunk => {
+        let text = chunk.trim();
+        if (!text) return null;
+        text = text.replace(/^(io|tu|lui\/lei|lui|lei|noi|voi|loro|mi|ti|si|ci|vi)\s+/i, '');
+        const words = text.match(/[\p{Script=Latin}'’]+/gu) || [];
+        if (!words.length) return null;
+        return words.join(' ');
+      }).filter(Boolean);
+      if (forms.length) result.push({ label, forms });
+    });
+    return result;
+  }
+
+  function buildVerbFormsIndex() {
+    const index = new Map();
+    // Defensive: accent-sensitive forms (è→e, dà→da, ...) are registered by exactKey only.
+    // If a stripped-index fallback is ever introduced, isAccentSensitiveForm must guard it.
+    const addToSet = (formsSet, form) => {
+      if (!form) return;
+      const k = Store.exactKey(form);
+      if (!k) return;
+      if (isAccentSensitiveForm(form)) {
+        // Exact-only by design: clicking 'è' must resolve, but 'e' must NOT match.
+        // (Current single-index design already stores by exactKey; this logs intent.)
+        console.debug('[VerbIndex] accent-sensitive (exact-only):', form, '→', k);
+      }
+      formsSet.add(k);
+    };
+    state.verbs.forEach(verb => {
+      const forms = new Set();
+      addToSet(forms, verb.infinitive);
+      if (verb.present) Object.values(verb.present).forEach(f => addToSet(forms, f));
+      addToSet(forms, verb.reflexive_infinitive);
+      if (verb.present_reflexive) {
+        Object.values(verb.present_reflexive).forEach(f => {
+          addToSet(forms, f);
+          const parts = String(f).trim().split(/\s+/);
+          addToSet(forms, parts[parts.length - 1]);
+        });
+      }
+      forms.forEach(form => { if (form && !index.has(form)) index.set(form, { source: 'manual', verb }); });
+    });
+    Object.entries(state.dict).forEach(([key, entry]) => {
+      if (!entry || entry.type !== 'verb') return;
+      const forms = new Set();
+      addToSet(forms, entry.word);
+      addToSet(forms, entry.lemma);
+      addToSet(forms, key);
+      extractFormsFromVerbSummary(entry.summary).forEach(f => addToSet(forms, f));
+      forms.forEach(form => { if (form && !index.has(form)) index.set(form, { source: 'dict', entry, key }); });
+    });
+    state.verbFormsIndex = index;
+    const dictVerbsCount = Object.values(state.dict).filter(e => e && e.type === 'verb').length;
+    console.info(`[VerbIndex] ${state.verbs.length} يدوي + ${dictVerbsCount} قاموس → ${index.size} صيغة`);
+  }
+
+  function resetDailyCounterIfNeeded() {
+    const todayKey = SRS.reviewDayKey();
+    if (state.user.reviewed_day_key !== todayKey) { state.user.reviewed_day_key = todayKey; state.user.reviewed_today = 0; }
+  }
+  function dayKeyFor(date) { return `${date.getFullYear()}-${String(date.getMonth()+1).padStart(2,'0')}-${String(date.getDate()).padStart(2,'0')}`; }
+
+  async function reconcileStreakAndShields() {
+    if (!state.user) return;
+    const todayKey = SRS.reviewDayKey();
+    const lastDay = state.user.last_review_day;
+    if (!lastDay || lastDay === todayKey) return;
+    const lastDate = SRS.startOfReviewDay(new Date(lastDay + 'T12:00:00'));
+    const today = SRS.startOfReviewDay();
+    const diffDays = Math.floor((today - lastDate) / 86400000);
+    if (diffDays <= 1) return;
+    const missedDays = diffDays - 1;
+    const shields = state.user.shields || 0;
+    if (!state.user.activity_log) state.user.activity_log = {};
+    if (shields >= missedDays) {
+      state.user.shields = shields - missedDays;
+      for (let i = 1; i <= missedDays; i++) {
+        const d = new Date(lastDate);
+        d.setDate(d.getDate() + i);
+        state.user.activity_log[dayKeyFor(d)] = 'shield';
+      }
+      const yesterday = new Date(today);
+      yesterday.setDate(yesterday.getDate() - 1);
+      state.user.last_review_day = dayKeyFor(yesterday);
+    } else {
+      state.user.streak = 0;
+    }
+    try {
+      await Store.saveUser({
+        streak: state.user.streak,
+        shields: state.user.shields,
+        activity_log: state.user.activity_log,
+        last_review_day: state.user.last_review_day
+      });
+    } catch (_) {}
+  }
+
+  function bumpStreakIfFirstReviewOfDay() {
+    const todayKey = SRS.reviewDayKey();
+    if (!state.user.activity_log) state.user.activity_log = {};
+    if (state.user.activity_log[todayKey] === 'done') return false;
+    if (state.user.last_review_day && state.user.last_review_day !== todayKey) {
+      const lastDate = SRS.startOfReviewDay(new Date(state.user.last_review_day + 'T12:00:00'));
+      const today = SRS.startOfReviewDay();
+      const diffDays = Math.floor((today - lastDate) / 86400000);
+      if (diffDays === 1) {
+        state.user.streak = (state.user.streak || 0) + 1;
+      } else if (diffDays > 1) {
+        const missed = diffDays - 1;
+        let alreadyShielded = 0;
+        for (let i = 1; i <= missed; i++) {
+          const d = new Date(lastDate);
+          d.setDate(d.getDate() + i);
+          if (state.user.activity_log[dayKeyFor(d)] === 'shield') alreadyShielded++;
+        }
+        const needed = missed - alreadyShielded;
+        if (needed <= 0) {
+          state.user.streak = (state.user.streak || 0) + 1;
+        } else if ((state.user.shields || 0) >= needed) {
+          state.user.shields -= needed;
+          for (let i = 1; i <= missed; i++) {
+            const d = new Date(lastDate);
+            d.setDate(d.getDate() + i);
+            const k = dayKeyFor(d);
+            if (state.user.activity_log[k] !== 'shield') state.user.activity_log[k] = 'shield';
+          }
+          state.user.streak = (state.user.streak || 0) + 1;
+        } else {
+          state.user.streak = 1;
+        }
+      }
+    } else if (!state.user.last_review_day) {
+      state.user.streak = 1;
+    } else {
+      state.user.activity_log[todayKey] = 'done';
+      return false;
+    }
+    state.user.last_review_day = todayKey;
+    state.user.activity_log[todayKey] = 'done';
+    if (!state.user.best_streak || state.user.streak > state.user.best_streak) { state.user.best_streak = state.user.streak; }
+    if (state.user.streak > 0 && state.user.streak % 7 === 0) { state.user.shields = (state.user.shields || 0) + 1; toast(`🛡️ درع جديد! سلسلة ${state.user.streak}`, 'ok'); }
+    return true;
+  }
+
+  function bumpDailyStats(mode, rating) {
+    const key = SRS.reviewDayKey();
+    if (!state.user.daily_stats) state.user.daily_stats = {};
+    if (!state.user.daily_stats[key]) state.user.daily_stats[key] = { it: 0, ar: 0, easy: 0, medium: 0, hard: 0 };
+    const ds = state.user.daily_stats[key];
+    if (mode === 'ar') ds.ar++; else ds.it++;
+    if (rating === 'easy') ds.easy++;
+    else if (rating === 'medium') ds.medium++;
+    else if (rating === 'hard') ds.hard++;
+    state.user.total_reviews = (state.user.total_reviews || 0) + 1;
+  }
+
+  function renderDashboard() {
+    resetDailyCounterIfNeeded();
+    const due = dueToday().length;
+    const dueAr = dueTodayAr().length;
+    $('#statDue').textContent = due;
+    $('#statReviewed').textContent = state.user.reviewed_today || 0;
+    $('#statMistakes').textContent = mistakesList().length;
+    $('#statFrozen').textContent = frozenList().length;
+    $('#heroCount').textContent = due;
+    $('#navTodayCount').textContent = due;
+    $('#navStarredCount').textContent = state.sentences.filter(s => s.is_starred).length;
+    $('#navMistakesCount').textContent = mistakesList().length;
+    $('#navRehabCount').textContent = rehabList().length;
+    $('#navFrozenCount').textContent = frozenList().length;
+    $('#navAllCount').textContent = state.sentences.length;
+    const starredDue = dueToday().filter(s => s.is_starred).length;
+    $('#starredDueCount').textContent = starredDue;
+    $('#btnStartStarredReview').disabled = starredDue === 0;
+    const btn = $('#btnStartReview');
+    btn.disabled = due === 0;
+    btn.classList.toggle('btn-primary', due > 0);
+    btn.classList.toggle('btn-secondary', due === 0);
+    $('#arStatDue').textContent = dueAr;
+    $('#arStatReviewed').textContent = (state.user.daily_stats && state.user.daily_stats[SRS.reviewDayKey()]?.ar) || 0;
+    $('#arStatMistakes').textContent = mistakesListAr().length;
+    $('#arStatCaptive').textContent = captiveList().length;
+    $('#arHeroCount').textContent = dueAr;
+    $('#arNavTodayCount').textContent = dueAr;
+    $('#arNavStarredCount').textContent = arEligibleList().filter(s => s.is_starred).length;
+    $('#arNavMistakesCount').textContent = mistakesListAr().length;
+    $('#arNavCaptiveCount').textContent = captiveList().length;
+    $('#arNavEligibleCount').textContent = arEligibleList().length;
+    const arStarredDue = dueTodayAr().filter(s => s.is_starred).length;
+    $('#arStarredDueCount').textContent = arStarredDue;
+    $('#btnStartArStarredReview').disabled = arStarredDue === 0;
+    const arBtn = $('#btnStartArReview');
+    arBtn.disabled = dueAr === 0;
+    arBtn.classList.toggle('btn-primary', dueAr > 0);
+    arBtn.classList.toggle('btn-secondary', dueAr === 0);
+    $('#tabItCount').textContent = due;
+    $('#tabArCount').textContent = dueAr;
+    $('#streakValue').textContent = state.user.streak || 0;
+    $('#shieldValue').textContent = state.user.shields || 0;
+    renderFutureGrid();
+    renderFutureGridAr();
+  }
+
+  function renderFutureGrid() {
+    const grid = $('#futureGrid'); if (!grid) return;
+    const labels = ['غدًا', 'يومان', '3 أيام', '4 أيام', '5 أيام', '6 أيام'];
+    grid.innerHTML = '';
+    for (let i = 1; i <= 6; i++) {
+      const count = getFutureDaySentences(i).length;
+      const btn = document.createElement('button');
+      btn.className = 'future-btn';
+      btn.disabled = count === 0;
+      btn.innerHTML = `<span class="future-count">${count}</span><span class="future-label">${labels[i-1]}</span>`;
+      btn.addEventListener('click', () => {
+        if (count === 0) return;
+        toast(`مراجعة مبكرة: ${count} بطاقة`);
+        state.reviewMode = 'it'; state.reviewType = 'daily-it';
+        startReview(getFutureDaySentences(i));
+      });
+      grid.appendChild(btn);
+    }
+  }
+  function renderFutureGridAr() {
+    const grid = $('#arFutureGrid'); if (!grid) return;
+    const labels = ['غدًا', 'يومان', '3 أيام', '4 أيام', '5 أيام', '6 أيام'];
+    grid.innerHTML = '';
+    for (let i = 1; i <= 6; i++) {
+      const count = getFutureDaySentencesAr(i).length;
+      const btn = document.createElement('button');
+      btn.className = 'future-btn';
+      btn.disabled = count === 0;
+      btn.innerHTML = `<span class="future-count">${count}</span><span class="future-label">${labels[i-1]}</span>`;
+      btn.addEventListener('click', () => {
+        if (count === 0) return;
+        toast(`مراجعة عربية مبكرة: ${count} بطاقة`);
+        state.reviewMode = 'ar'; state.reviewType = 'daily-ar';
+        startReview(getFutureDaySentencesAr(i));
+      });
+      grid.appendChild(btn);
+    }
+  }
+
+  async function quickAdd() {
+    if (state.busy) return;
+    const italian = $('#inputItalian').value.trim();
+    const arabic = $('#inputArabic').value.trim();
+    if (!italian || !arabic) { toast('أكمل الحقلين', 'err'); return; }
+    state.busy = true; setSync('syncing');
+    const payload = { italian, arabic, next_review: Date.now() - 1, easy_streak: 0, medium_streak: 0, in_mistake_bank: false, is_frozen: false, in_rehab: false, is_starred: false, dict_checked: false, ar_next_review: 0, ar_easy_streak: 0, ar_medium_streak: 0, ar_in_mistake_bank: false, ar_multiplied_this_cycle: false, created_at: Date.now(), last_reviewed: null };
+    try {
+      const saved = await Store.addSentence(payload);
+      state.sentences.push(saved);
+      state.sentencesById.set(saved.id, saved);
+      $('#inputItalian').value = ''; $('#inputArabic').value = '';
+      toast('تمت الإضافة ✓', 'ok');
+      renderDashboard(); $('#inputItalian').focus(); setSync('online');
+    } catch (err) { console.error(err); toast('فشل الحفظ', 'err'); setSync('offline'); }
+    finally { state.busy = false; }
+  }
+
+  function startReview(queueOrMode) {
+    let queue;
+    if (Array.isArray(queueOrMode)) queue = queueOrMode.slice();
+    else if (queueOrMode === 'starred') queue = dueToday().filter(s => s.is_starred);
+    else if (queueOrMode === 'ar-starred') queue = dueTodayAr().filter(s => s.is_starred);
+    else if (queueOrMode === 'ar') queue = dueTodayAr();
+    else queue = dueToday();
+    if (!queue || queue.length === 0) { toast('لا توجد بطاقات'); return; }
+    state.queue = queue;
+    state.initialQueue = queue.slice();
+    state.ratedCount = 0; state.skippedCount = 0;
+    state.skipCounts = new Map();
+    state.session = { easy: 0, medium: 0, hard: 0, skip: 0 };
+    state.busy = false; state.lastRated = null;
+    showView('review');
+    renderCard();
+  }
+
+  function updateStarButton(silent = false) {
+    const btn = $('#btnStarCurrent'); if (!btn) return;
+    const s = state.queue[0];
+    if (!s) { btn.textContent = '☆'; btn.classList.remove('on'); return; }
+    const starred = !!s.is_starred;
+    const wasOn = btn.classList.contains('on');
+    btn.textContent = starred ? '⭐' : '☆';
+    btn.classList.toggle('on', starred);
+    if (!silent && starred && !wasOn) { btn.classList.remove('pulse'); void btn.offsetWidth; btn.classList.add('pulse'); setTimeout(() => btn.classList.remove('pulse'), 420); }
+  }
+  function updateSkipHeaderButton() {
+    const btn = $('#btnSkipHeader'); if (!btn) return;
+    const isLast = state.queue.length <= 1;
+    btn.disabled = isLast;
+    btn.title = isLast ? 'هذه آخر بطاقة' : 'تخطي البطاقة';
+    const undoBtn = $('#btnUndo');
+    if (undoBtn) undoBtn.disabled = !state.lastRated || state.busy;
+  }
+
+  function renderRatingRow() {
+    const row = $('#ratingRow');
+    row.innerHTML = '';
+    row.classList.remove('cols-3');
+    function add(action, emoji, label, cls) {
+      const b = document.createElement('button');
+      b.className = 'btn-rating ' + cls;
+      b.dataset.action = action;
+      b.innerHTML = `<span class="rating-emoji">${emoji}</span><span class="rating-label">${label}</span>`;
+      b.addEventListener('click', e => { e.stopPropagation(); handleRatingAction(action); });
+      row.appendChild(b);
+    }
+    const type = state.reviewType;
+    if (type === 'daily-it' || type === 'daily-ar') {
+      add('hard', '😰', 'صعب', 'btn-hard');
+      add('medium', '🙂', 'متوسط', 'btn-medium');
+      add('easy', '😎', 'سهل', 'btn-easy');
+      add('skip', '⏭️', 'تخطي', 'btn-skip');
+    } else if (type === 'hard-it' || type === 'hard-ar') {
+      add('remove-hard', '✓', 'إخراج', 'btn-easy');
+      add('keep-hard', '✗', 'إبقاء', 'btn-hard');
+      add('redo-last', '⏭️', 'آخر الجلسة', 'btn-skip');
+      add('to-rehab', '🎯', 'للتأهيل', 'btn-rehab-rate');
+    } else if (type === 'rehab-words') {
+      row.classList.add('cols-3');
+      add('word-know', '😎', 'عرفتها (+2)', 'btn-easy');
+      add('word-close', '🙂', 'قريبة (+1)', 'btn-medium');
+      add('word-unknown', '😰', 'لا أعرفها', 'btn-hard');
+    } else if (type === 'rehab-sentences') {
+      row.classList.add('cols-3');
+      add('exit-rehab', '✓', 'إخراج', 'btn-easy');
+      add('keep-rehab', '✗', 'إبقاء', 'btn-hard');
+      add('redo-rehab', '⏭️', 'آخر الجلسة', 'btn-skip');
+    }
+  }
+
+  function renderCard() {
+    const s = state.queue[0];
+    if (!s) { finishReview(); return; }
+    state.flipped = false;
+    $('#flipCard').classList.remove('is-flipped');
+    $('#ratingRow').classList.remove('is-visible');
+    $('#btnStarCurrent').style.display = '';
+    $('#btnSkipHeader').style.display = '';
+    $('#wordPoints').style.display = 'none';
+    $('#frontItalian').style.cssText = '';
+    $('#backItalian').style.cssText = '';
+    if (state.reviewType === 'rehab-words') { renderRehabWord(); return; }
+    const isAr = state.reviewMode === 'ar';
+    $('#frontItalian').innerHTML = ''; $('#frontItalian').style.display = 'none';
+    $('#frontArabic').textContent = ''; $('#frontArabic').style.display = 'none';
+    $('#frontSpeakRow').style.display = 'none';
+    $('#backItalian').innerHTML = ''; $('#backItalian').style.display = 'none';
+    $('#backArabic').textContent = ''; $('#backArabic').style.display = 'none';
+    $('#backSpeakRow').style.display = 'none';
+    if (isAr) {
+      $('#frontArabic').textContent = s.arabic;
+      $('#frontArabic').style.display = 'block';
+      $('#frontHint').textContent = 'اضغط لكشف الإيطالية';
+      $('#backItalian').style.display = 'block';
+      renderItalianWords($('#backItalian'), s.italian);
+      $('#backSpeakRow').style.display = 'flex';
+      $('#backHint').textContent = 'قيّم مستوى صعوبة البطاقة';
+    } else {
+      $('#frontItalian').style.display = 'block';
+      renderItalianWords($('#frontItalian'), s.italian);
+      $('#frontSpeakRow').style.display = 'flex';
+      $('#frontHint').textContent = 'اضغط لكشف الترجمة';
+      $('#backArabic').textContent = s.arabic;
+      $('#backArabic').style.display = 'block';
+      $('#backHint').textContent = 'قيّم مستوى صعوبة البطاقة';
+    }
+    const total = state.initialQueue.length, done = state.ratedCount;
+    $('#progressFill').style.width = (done / total * 100) + '%';
+    const skipSuffix = state.skippedCount ? ` · ⏭️ ${state.skippedCount}` : '';
+    $('#progressText').textContent = `✅ ${done}/${total}${skipSuffix}`;
+    updateStarButton(true);
+    updateSkipHeaderButton();
+    renderRatingRow();
+    if (!isAr) Speech.speak(s.italian);
+  }
+
+  function renderRehabWord() {
+    const current = state.rehabWords[0];
+    if (!current) { startRehabSentencesPhase(); return; }
+    $('#btnStarCurrent').style.display = 'none';
+    $('#btnSkipHeader').style.display = 'none';
+    $('#frontItalian').innerHTML = '';
+    $('#frontItalian').style.display = 'block';
+    $('#frontItalian').style.cssText = 'display:block;font-size:34px;font-weight:800;color:var(--primary-dark);font-family:Georgia,serif;direction:ltr;';
+    $('#frontItalian').textContent = current.word;
+    $('#frontArabic').style.display = 'none';
+    $('#frontSpeakRow').style.display = 'flex';
+    $('#frontHint').textContent = 'اضغط لكشف المعنى';
+    const pointsEl = $('#wordPoints');
+    pointsEl.innerHTML = Array.from({length: 4}, (_, i) => `<span class="word-train-point${i < current.points ? ' filled' : ''}"></span>`).join('');
+    pointsEl.style.display = 'flex';
+    $('#backItalian').style.display = 'none';
+    $('#backItalian').innerHTML = '';
+    const entry = findDictEntry(current.word);
+    $('#backArabic').style.display = 'block';
+    $('#backArabic').textContent = entry && entry.meaning ? entry.meaning : '— لا يوجد معنى —';
+    $('#backSpeakRow').style.display = 'none';
+    $('#backHint').textContent = 'قيّم معرفتك بالكلمة';
+    $('#progressFill').style.width = (state.ratedCount / Math.max(state.initialQueue.length, 1) * 100) + '%';
+    $('#progressText').textContent = `🎯 كلمات: ${state.rehabWords.length}`;
+    renderRatingRow();
+    updateSkipHeaderButton();
+    Speech.speak(current.word);
+  }
+
+  function renderItalianWords(container, text) {
+    container.innerHTML = '';
+    const parts = String(text).split(/(\s+)/);
+    parts.forEach(part => {
+      if (/^\s+$/.test(part)) { container.appendChild(document.createTextNode(part)); return; }
+      // Support both straight (') and curly (’) apostrophes; prefix excludes letters/apostrophes
+      const m = part.match(/^([^\p{L}'’]*)([\p{L}]+(?:['’][\p{L}]+)*)(.*)$/u);
+      if (m && m[2]) {
+        const [, pre, word, post] = m;
+        if (pre) container.appendChild(document.createTextNode(pre));
+        const span = document.createElement('span');
+        span.className = 'word'; span.textContent = word;
+        span.addEventListener('click', ev => { ev.stopPropagation(); openDictionary(word); });
+        container.appendChild(span);
+        if (post) container.appendChild(document.createTextNode(post));
+      } else { container.appendChild(document.createTextNode(part)); }
+    });
+  }
+
+  function flipCard() {
+    if (state.flipped) return;
+    state.flipped = true;
+    $('#flipCard').classList.add('is-flipped');
+    $('#ratingRow').classList.add('is-visible');
+    if (state.reviewMode === 'ar' && state.reviewType !== 'rehab-words') {
+      const s = state.queue[0];
+      if (s) Speech.speak(s.italian);
+    }
+  }
+
+  function skipCard() {
+    const s = state.queue[0]; if (!s) return;
+    if (state.queue.length <= 1) { toast('هذه آخر بطاقة', 'warn'); return; }
+    const current = state.queue.shift();
+    state.queue.push(current);
+    state.skippedCount++;
+    state.session.skip++;
+    state.skipCounts.set(current.id, (state.skipCounts.get(current.id) || 0) + 1);
+    toast('⏭️ تم التأجيل');
+    renderCard();
+  }
+
+  function handleRatingAction(action) {
+    if (state.busy) return;
+    if (action === 'skip') { skipCard(); return; }
+    if (state.reviewType === 'rehab-words') { rateRehabWord(action); return; }
+    if (state.reviewType === 'hard-it' || state.reviewType === 'hard-ar') { rateHardReview(action); return; }
+    if (state.reviewType === 'rehab-sentences') { rateRehabSentence(action); return; }
+    if (action === 'hard' || action === 'medium' || action === 'easy') { rateCard(action); }
+  }
+
+  function rateCard(rating) {
+    if (state.busy) return;
+    const s = state.queue[0]; if (!s) return;
+    state.busy = true;
+    const oldData = Object.assign({}, s);
+    const userSnapshot = {
+      reviewed_today: state.user.reviewed_today,
+      streak: state.user.streak, last_review_day: state.user.last_review_day,
+      shields: state.user.shields, best_streak: state.user.best_streak,
+      total_reviews: state.user.total_reviews,
+      daily_stats: JSON.parse(JSON.stringify(state.user.daily_stats || {})),
+      activity_log: JSON.parse(JSON.stringify(state.user.activity_log || {})),
+      reviewed_day_key: state.user.reviewed_day_key
+    };
+    state.lastRated = { sentence: s, oldData, userSnapshot, mode: state.reviewMode };
+    const isAr = state.reviewMode === 'ar';
+    let patch;
+    if (isAr) {
+      if (rating === 'easy') patch = SRS.applyArEasy(s);
+      else if (rating === 'medium') patch = SRS.applyArMedium(s);
+      else patch = SRS.applyArHard(s);
+    } else {
+      if (rating === 'easy') patch = SRS.applyEasy(s);
+      else if (rating === 'medium') patch = SRS.applyMedium(s);
+      else patch = SRS.applyHard(s);
+    }
+    Object.assign(s, patch);
+    state.session[rating] = (state.session[rating] || 0) + 1;
+    resetDailyCounterIfNeeded();
+    state.user.reviewed_today = (state.user.reviewed_today || 0) + 1;
+    bumpStreakIfFirstReviewOfDay();
+    bumpDailyStats(isAr ? 'ar' : 'it', rating);
+    setSync('syncing');
+    Promise.all([
+      Store.updateSentence(s.id, patch),
+      Store.saveUser({
+        streak: state.user.streak, last_review_day: state.user.last_review_day,
+        reviewed_today: state.user.reviewed_today, reviewed_day_key: state.user.reviewed_day_key,
+        shields: state.user.shields, best_streak: state.user.best_streak,
+        total_reviews: state.user.total_reviews, daily_stats: state.user.daily_stats,
+        activity_log: state.user.activity_log
+      })
+    ]).then(() => setSync('online')).catch(err => { console.warn(err); setSync('offline'); toast('تعذّر التحديث', 'warn'); });
+    state.queue.shift(); state.ratedCount++;
+    if (state.queue.length === 0) finishReview(); else renderCard();
+    setTimeout(() => { state.busy = false; }, 300);
+  }
+
+  async function undoLastRating() {
+    if (state.busy) { toast('انتظر لحظة', 'warn'); return; }
+    if (!state.lastRated) { toast('لا يوجد تقييم', 'warn'); return; }
+    state.busy = true;
+    const { sentence, oldData, userSnapshot } = state.lastRated;
+    const oldDataClean = Object.assign({}, oldData); delete oldDataClean.id;
+    const todayKey = SRS.reviewDayKey();
+    const deletes = {};
+    if (!userSnapshot.activity_log[todayKey] && state.user.activity_log[todayKey]) deletes[`activity_log.${todayKey}`] = firebase.firestore.FieldValue.delete();
+    if (!userSnapshot.daily_stats[todayKey] && state.user.daily_stats[todayKey]) deletes[`daily_stats.${todayKey}`] = firebase.firestore.FieldValue.delete();
+    Object.assign(sentence, oldData);
+    Object.assign(state.user, userSnapshot);
+    state.queue.unshift(sentence);
+    state.ratedCount = Math.max(0, state.ratedCount - 1);
+    state.lastRated = null;
+    setSync('syncing');
+    try {
+      await Promise.all([
+        Store.updateSentence(sentence.id, oldDataClean),
+        Store.saveUser(userSnapshot),
+        Object.keys(deletes).length > 0 ? Store.deleteUserFields(deletes) : Promise.resolve()
+      ]);
+      setSync('online');
+      renderCard();
+      toast('تم التراجع ↩️', 'ok');
+    } catch (err) { console.error(err); setSync('offline'); toast('تعذّر التراجع', 'err'); }
+    finally { state.busy = false; }
+  }
+
+  function getMostSkippedCard() {
+    let bestId = null, bestCount = 0;
+    state.skipCounts.forEach((c, id) => { if (c > bestCount) { bestCount = c; bestId = id; } });
+    if (!bestId || bestCount === 0) return null;
+    const s = state.sentencesById.get(bestId) || state.sentences.find(x => x.id === bestId);
+    return s ? { sentence: s, count: bestCount } : null;
+  }
+  function getHardToReviewCards(threshold = 3) {
+    const r = [];
+    state.skipCounts.forEach((c, id) => { if (c >= threshold) { const s = state.sentencesById.get(id) || state.sentences.find(x => x.id === id); if (s) r.push(s); } });
+    return r;
+  }
+
+  function finishReview() {
+    Speech.cancel();
+    const total = state.initialQueue.length;
+    $('#progressFill').style.width = '100%';
+    $('#progressText').textContent = `✅ ${total}/${total}${state.skippedCount ? ' · ⏭️ ' + state.skippedCount : ''}`;
+    const { easy, medium, hard } = state.session;
+    const skipped = state.skippedCount;
+    const mostSkipped = getMostSkippedCard();
+    const hardToReview = getHardToReviewCards();
+    $('#summarySub').textContent = `أكملت مراجعة ${total} بطاقة`;
+    let html = `
+      <div class="summary-item total"><span class="v">${total}</span><span class="l">إجمالي</span></div>
+      <div class="summary-item total"><span class="v">🔥 ${state.user.streak || 0}</span><span class="l">السلسلة</span></div>
+      <div class="summary-item easy"><span class="v">${easy}</span><span class="l">سهل</span></div>
+      <div class="summary-item medium"><span class="v">${medium}</span><span class="l">متوسط</span></div>
+      <div class="summary-item hard"><span class="v">${hard}</span><span class="l">صعب</span></div>
+      ${skipped > 0 ? `<div class="summary-item skip"><span class="v">⏭️ ${skipped}</span><span class="l">تخطي</span></div>` : ''}
+      <div class="summary-item total"><span class="v">${state.user.reviewed_today || 0}</span><span class="l">راجعت اليوم</span></div>`;
+    if (mostSkipped) {
+      const p = mostSkipped.sentence.italian.length > 50 ? mostSkipped.sentence.italian.substring(0, 50) + '…' : mostSkipped.sentence.italian;
+      html += `<div class="summary-item skip" style="grid-column:1/-1;text-align:center;"><span class="v">⏭️ ${mostSkipped.count}×</span><span class="l">${escapeHtml(p)}</span></div>`;
+    }
+    $('#summaryStats').innerHTML = html;
+    const btn = $('#btnReviewHard');
+    if (hardToReview.length > 0) {
+      btn.style.display = 'inline-flex';
+      btn.textContent = `🔁 أعد الأصعب (${hardToReview.length})`;
+      btn.onclick = () => { state.reviewType = 'daily-' + state.reviewMode; startReview(hardToReview); };
+    } else { btn.style.display = 'none'; btn.onclick = null; }
+    showView('summary');
+    renderDashboard();
+  }
+
+  function startHardReview(mode) {
+    const list = mode === 'ar' ? mistakesListAr() : mistakesList();
+    if (list.length === 0) { toast('لا توجد جمل صعبة'); return; }
+    state.reviewMode = mode;
+    state.reviewType = mode === 'ar' ? 'hard-ar' : 'hard-it';
+    state.queue = list.slice(); state.initialQueue = list.slice();
+    state.ratedCount = 0; state.skippedCount = 0;
+    state.skipCounts = new Map();
+    state.session = { easy: 0, medium: 0, hard: 0, skip: 0 };
+    state.lastRated = null; state.busy = false;
+    showView('review');
+    renderCard();
+  }
+
+  function rateHardReview(action) {
+    if (state.busy) return;
+    const s = state.queue[0]; if (!s) return;
+    if (action === 'redo-last') {
+      if (state.queue.length <= 1) { toast('آخر بطاقة', 'warn'); return; }
+      state.queue.shift(); state.queue.push(s);
+      toast('⏭️ أعيدت');
+      renderCard();
+      return;
+    }
+    if (action === 'to-rehab') {
+      state.busy = true;
+      moveToRehab(s.id).then(ok => {
+        if (ok) { state.queue.shift(); state.ratedCount++; }
+        if (state.queue.length === 0) finishHardReview(); else renderCard();
+        state.busy = false;
+      });
+      return;
+    }
+    state.busy = true;
+    const isAr = state.reviewMode === 'ar';
+    let patch = null;
+    if (action === 'remove-hard') {
+      patch = isAr ? { ar_in_mistake_bank: false, ar_next_review: SRS.scheduleIn(1) } : { in_mistake_bank: false, next_review: SRS.scheduleIn(1) };
+    } else if (action === 'keep-hard') { patch = {}; }
+    if (patch) {
+      Object.assign(s, patch);
+      if (Object.keys(patch).length > 0) Store.updateSentence(s.id, patch).catch(e => console.warn(e));
+    }
+    state.queue.shift(); state.ratedCount++;
+    if (state.queue.length === 0) finishHardReview(); else renderCard();
+    setTimeout(() => { state.busy = false; }, 250);
+  }
+
+  function finishHardReview() {
+    Speech.cancel();
+    showView('dashboard');
+    renderDashboard();
+    toast('✓ انتهت جلسة الصعبة', 'ok');
+  }
+
+  async function moveToRehab(id) {
+    const s = state.sentencesById.get(id) || state.sentences.find(x => x.id === id);
+    if (!s) return false;
+    const oldData = { in_rehab: s.in_rehab, rehab_words: s.rehab_words, easy_streak: s.easy_streak, medium_streak: s.medium_streak, in_mistake_bank: s.in_mistake_bank, next_review: s.next_review, last_reviewed: s.last_reviewed, ar_easy_streak: s.ar_easy_streak, ar_medium_streak: s.ar_medium_streak, ar_in_mistake_bank: s.ar_in_mistake_bank, ar_next_review: s.ar_next_review, ar_last_reviewed: s.ar_last_reviewed, ar_multiplied_this_cycle: s.ar_multiplied_this_cycle };
+    const patch = { in_rehab: true, rehab_words: s.rehab_words || [], easy_streak: 0, medium_streak: 0, in_mistake_bank: false, next_review: 0, last_reviewed: null, ar_easy_streak: 0, ar_medium_streak: 0, ar_in_mistake_bank: false, ar_next_review: 0, ar_last_reviewed: null, ar_multiplied_this_cycle: false };
+    Object.assign(s, patch);
+    setSync('syncing');
+    try {
+      await Store.updateSentence(id, patch);
+      setSync('online');
+      toast('🎯 نُقلت إلى التأهيل', 'ok');
+      renderDashboard();
+      if (state.listMode) renderList();
+      return true;
+    } catch (err) {
+      Object.assign(s, oldData);
+      setSync('offline');
+      toast('تعذّر النقل', 'err');
+      return false;
+    }
+  }
+
+  async function startRehabSession() {
+    const selected = Array.from(state.rehabSelectedIds).map(id => state.sentencesById.get(id) || state.sentences.find(s => s.id === id)).filter(Boolean);
+    if (selected.length === 0) { toast('اختر جملة واحدة', 'warn'); return; }
+    const ready = [];
+    for (const s of selected) {
+      if (!s.rehab_words || s.rehab_words.length === 0) {
+        const words = await openRehabWordSelector(s);
+        if (!words || words.length === 0) { toast('تخطي', 'warn'); continue; }
+      }
+      ready.push(s);
+    }
+    if (ready.length === 0) { toast('لا توجد جمل جاهزة', 'err'); return; }
+    state.rehabSentences = ready;
+    startRehabWordsPhase(ready);
+  }
+
+  function openRehabWordSelector(sentence) {
+    return new Promise(resolve => {
+      const words = String(sentence.italian).split(/\s+/).filter(Boolean);
+      const selected = new Set((sentence.rehab_words || []).map(w => Store.normalizeKey(w)));
+      const overlay = $('#popupOverlay');
+      overlay.classList.add('is-open');
+      $('#popupDict').innerHTML = `
+        <div class="dict-popup" data-type="form">
+          <div class="dict-header">
+            <div class="dict-header-left"><span class="dict-type-icon">🎯</span><span class="dict-type-label">تحديد كلمات التأهيل</span></div>
+            <button class="btn-icon" data-cancel>✕</button>
+          </div>
+          <div class="dict-body">
+            <p style="font-size:13px;color:var(--text-soft);margin-bottom:8px;">اضغط الكلمات الصعبة:</p>
+            <div class="rehab-word-picker">
+              ${words.map((w, i) => {
+                const clean = Store.exactKey(w);
+                const isSel = clean && selected.has(Store.normalizeKey(clean));
+                return `<span class="word-pick${isSel ? ' selected' : ''}" data-word="${escapeHtml(clean)}" data-idx="${i}">${escapeHtml(w)}</span>`;
+              }).join(' ')}
+            </div>
+            <button class="btn btn-secondary" id="rehabWordSave" style="margin-top:12px;">حفظ الكلمات والمتابعة</button>
+          </div>
+        </div>`;
+      const allPicks = Array.from($('#popupDict').querySelectorAll('.word-pick'));
+      allPicks.forEach(el => {
+        el.addEventListener('click', () => {
+          const word = el.dataset.word; if (!word) return;
+          const key = Store.normalizeKey(word);
+          if (selected.has(key)) {
+            selected.delete(key);
+            allPicks.forEach(p => { if (Store.normalizeKey(p.dataset.word) === key) p.classList.remove('selected'); });
+          } else {
+            selected.add(key);
+            allPicks.forEach(p => { if (Store.normalizeKey(p.dataset.word) === key) p.classList.add('selected'); });
+          }
+        });
+      });
+      let resolved = false;
+      const cleanup = (result) => {
+        if (resolved) return;
+        resolved = true;
+        overlay.classList.remove('is-open');
+        resolve(result);
+      };
+      $('#popupDict').querySelector('[data-cancel]').addEventListener('click', () => cleanup(null));
+      const safetyObserver = new MutationObserver(() => {
+        if (!overlay.classList.contains('is-open') && !resolved) cleanup(null);
+      });
+      safetyObserver.observe(overlay, { attributes: true, attributeFilter: ['class'] });
+      $('#rehabWordSave').addEventListener('click', async () => {
+        const selectedWords = Array.from(selected);
+        if (selectedWords.length === 0) { toast('اختر كلمة', 'warn'); return; }
+        setSync('syncing');
+        try {
+          await Store.updateSentence(sentence.id, { rehab_words: selectedWords });
+          sentence.rehab_words = selectedWords;
+          setSync('online');
+          toast('تم الحفظ ✓', 'ok');
+          cleanup(selectedWords);
+        } catch (err) { setSync('offline'); toast('فشل الحفظ', 'err'); }
+      });
+    });
+  }
+
+  function startRehabWordsPhase(sentences) {
+    const all = [];
+    sentences.forEach(s => { (s.rehab_words || []).forEach(w => { all.push({ word: w, sentenceId: s.id, points: 0 }); }); });
+    if (all.length === 0) { startRehabSentencesPhase(); return; }
+    state.rehabWords = all;
+    state.rehabSentences = sentences;
+    state.reviewType = 'rehab-words';
+    state.reviewMode = 'it';
+    state.initialQueue = sentences.slice();
+    state.ratedCount = 0;
+    showView('review');
+    renderRehabWord();
+  }
+
+  function rateRehabWord(action) {
+    if (state.rehabWords.length === 0) return;
+    const current = state.rehabWords[0];
+    if (action === 'word-know') current.points = Math.min(current.points + 2, 4);
+    else if (action === 'word-close') current.points = Math.min(current.points + 1, 4);
+    else if (action === 'word-unknown') { current.points = 0; }
+    if (current.points >= 4) {
+      state.rehabWords.shift();
+      toast(`✓ "${current.word}" أُتقنت`, 'ok');
+    } else {
+      state.rehabWords.shift();
+      state.rehabWords.push(current);
+    }
+    if (state.rehabWords.length === 0) startRehabSentencesPhase(); else renderRehabWord();
+  }
+
+  function startRehabSentencesPhase() {
+    if (!state.rehabSentences || state.rehabSentences.length === 0) { toast('لا توجد جمل', 'err'); showView('dashboard'); return; }
+    state.queue = state.rehabSentences.slice();
+    state.initialQueue = state.rehabSentences.slice();
+    state.ratedCount = 0; state.skippedCount = 0;
+    state.reviewType = 'rehab-sentences';
+    state.reviewMode = 'it';
+    state.flipped = false;
+    toast('📝 مراجعة جمل التأهيل', 'ok');
+    renderCard();
+  }
+
+  async function rateRehabSentence(action) {
+    if (state.busy) return;
+    const s = state.queue[0]; if (!s) return;
+    if (action === 'redo-rehab') {
+      if (state.queue.length <= 1) { toast('آخر بطاقة', 'warn'); return; }
+      state.queue.shift(); state.queue.push(s);
+      toast('⏭️ أعيدت');
+      renderCard();
+      return;
+    }
+    state.busy = true;
+    if (action === 'exit-rehab') {
+      const patch = { in_rehab: false, rehab_words: [], next_review: SRS.scheduleIn(1), easy_streak: 0, medium_streak: 0 };
+      Object.assign(s, patch);
+      state.rehabSelectedIds.delete(s.id);
+      try { await Store.updateSentence(s.id, patch); toast('✓ خرجت من التأهيل', 'ok'); }
+      catch (err) { toast('تعذّر التحديث', 'err'); }
+    } else { toast('تبقى في التأهيل'); }
+    state.queue.shift(); state.ratedCount++;
+    if (state.queue.length === 0) finishRehabSession(); else renderCard();
+    setTimeout(() => { state.busy = false; }, 250);
+  }
+
+  function finishRehabSession() {
+    Speech.cancel();
+    showView('dashboard');
+    renderDashboard();
+    toast('🎉 انتهت جلسة التأهيل', 'ok');
+  }
+
+  async function toggleStar(id) {
+    const s = state.sentencesById.get(id) || state.sentences.find(x => x.id === id);
+    if (!s) return;
+    const oldVal = s.is_starred;
+    s.is_starred = !s.is_starred;
+    setSync('syncing');
+    try {
+      await Store.updateSentence(id, { is_starred: s.is_starred });
+      setSync('online');
+      toast(s.is_starred ? 'تم التمييز ⭐' : 'أُزيل التمييز', 'ok');
+    } catch (err) { console.error(err); setSync('offline'); toast('تعذّر التحديث', 'err'); s.is_starred = oldVal; }
+    if (state.listMode) renderList();
+    renderDashboard();
+  }
+
+  function openEditPopup(sentence) {
+    if (!sentence) return;
+    const originalItalian = sentence.italian || '';
+    const originalArabic = sentence.arabic || '';
+    $('#popupOverlay').classList.add('is-open');
+    $('#popupDict').innerHTML = `
+      <div class="dict-popup" data-type="form">
+        <div class="dict-header">
+          <div class="dict-header-left"><span class="dict-type-icon">✏️</span><span class="dict-type-label">تعديل الجملة</span></div>
+          <button class="btn-icon" data-close>✕</button>
+        </div>
+        <div class="dict-body">
+          <label class="dict-field-label">الجملة الإيطالية</label>
+          <input class="input" id="editItalian" dir="ltr" value="${escapeHtml(originalItalian)}" />
+          <label class="dict-field-label">الترجمة العربية</label>
+          <textarea class="input" id="editArabic" rows="2">${escapeHtml(originalArabic)}</textarea>
+          <button class="btn btn-secondary" id="editSave" style="margin-top:8px;">💾 حفظ التعديلات</button>
+        </div>
+      </div>`;
+    $('#popupDict').querySelectorAll('[data-close]').forEach(b => b.addEventListener('click', closeDictionary));
+    $('#editSave').addEventListener('click', async () => {
+      const italian = $('#editItalian').value.trim();
+      const arabic = $('#editArabic').value.trim();
+      if (!italian || !arabic) { toast('أكمل الحقلين', 'err'); return; }
+      setSync('syncing');
+      try {
+        const patch = { italian, arabic, dict_checked: false };
+        await Store.updateSentence(sentence.id, patch);
+        sentence.italian = italian;
+        sentence.arabic = arabic;
+        sentence.dict_checked = false;
+        setSync('online');
+        toast('تم الحفظ ✓', 'ok');
+        closeDictionary();
+        if (state.listMode) renderList();
+        renderDashboard();
+        if ($('#view-review').classList.contains('is-active') && state.queue[0] && state.queue[0].id === sentence.id) { renderCard(); }
+      } catch (err) { console.error(err); setSync('offline'); toast('فشل الحفظ', 'err'); }
+    });
+    setTimeout(() => { const el = $('#editItalian'); if (el) el.focus(); }, 100);
+  }
+
+  let currentDictContext = null;
+
+  function normalizeEntry(raw) {
+    if (!raw) return null;
+    if (typeof raw === 'object' && (raw.meaning || raw.type || raw.summary)) {
+      return { word: raw.word || '', lemma: raw.lemma || '', type: raw.type || 'word', meaning: raw.meaning || '', summary: raw.summary || '' };
+    }
+    if (typeof raw === 'string') return { word: '', lemma: '', type: 'word', meaning: raw, summary: '' };
+    return null;
+  }
+
+  function findDictEntry(word) {
+    if (!word) return null;
+    const exact = Store.exactKey(word);
+    const norm = Store.normalizeKey(word);
+    if (state.dict[exact] && (state.dict[exact].word === word || !state.dict[exact].word)) return state.dict[exact];
+    // If no accent to strip, skip legacy fallback (prevents sensitive-base collisions)
+    if (exact === norm) return null;
+    const legacy = state.dict[norm];
+    if (legacy && legacy.word === word) return legacy;
+    return null;
+  }
+
+  async function openDictionary(original) {
+    const exact = Store.exactKey(original);
+    if (!exact) return;
+    const thisContext = { key: exact, original };
+    currentDictContext = thisContext;
+    if (state.verbFormsIndex.has(exact)) {
+      const found = state.verbFormsIndex.get(exact);
+      if (found.source === 'dict') { currentDictContext = { key: found.key, original: found.entry.word || found.key }; }
+      $('#popupOverlay').classList.add('is-open');
+      if (found.source === 'manual') renderVerbCard(found.verb, original);
+      else renderDictVerbCard(found.entry, original, found.key);
+      return;
+    }
+    renderDictLoading(original);
+    $('#popupOverlay').classList.add('is-open');
+    let entry = normalizeEntry(state.dict[exact]);
+    if (!entry) {
+      const norm = Store.normalizeKey(original);
+      if (norm !== exact) entry = normalizeEntry(state.dict[norm]);
+      if (entry && entry.word && entry.word !== original) entry = null;
+    }
+    if (!entry) {
+      let fresh = null;
+      try { fresh = await Store.getDictionaryEntry(exact); } catch (e) { console.warn('[Dict] fetch:', e); }
+      if (currentDictContext !== thisContext) return;
+      const norm = normalizeEntry(fresh);
+      if (norm) { state.dict[exact] = Object.assign({ id: exact }, norm); entry = norm; }
+    }
+    if (!entry) renderDictForm(original, null);
+    else if (entry.type === 'verb') renderDictVerbCard(entry, original, exact);
+    else renderDictEntry(entry);
+  }
+
+  function closeDictionary() {
+    $('#popupOverlay').classList.remove('is-open');
+    currentDictContext = null;
+  }
+
+  function renderDictLoading(word) {
+    $('#popupDict').innerHTML = `
+      <div class="dict-popup" data-type="loading">
+        <div class="dict-header">
+          <div class="dict-header-left"><span class="dict-type-icon">⏳</span><span class="dict-type-label">جارٍ البحث</span></div>
+          <button class="btn-icon" data-close>✕</button>
+        </div>
+        <div class="dict-header-main"><h4 class="dict-word" dir="ltr">${escapeHtml(word)}</h4></div>
+        <div class="dict-body"><div class="dict-loading">جارٍ البحث…</div></div>
+      </div>`;
+    $('#popupDict').querySelectorAll('[data-close]').forEach(b => b.addEventListener('click', closeDictionary));
+  }
+
+  function renderVerbCard(verb, clickedForm) {
+    const rows = ['io', 'tu', 'lui', 'noi', 'voi', 'loro'];
+    const labels = { io: 'io', tu: 'tu', lui: 'lui/lei', noi: 'noi', voi: 'voi', loro: 'loro' };
+    const clickExact = Store.exactKey(clickedForm);
+    const matchForm = (f) => { if (!f) return false; if (Store.exactKey(f) === clickExact) return true; const last = String(f).trim().split(/\s+/).pop(); return Store.exactKey(last) === clickExact; };
+    const present = verb.present || {};
+    const conjRows = rows.map(r => { const form = present[r] || ''; const active = matchForm(form); return `<div class="verb-conj-row${active ? ' active' : ''}"><span class="verb-pronoun">${labels[r]}</span><span class="verb-form" dir="ltr">${escapeHtml(form) || '—'}</span></div>`; }).join('');
+    let reflexiveHtml = '';
+    if (verb.present_reflexive && verb.reflexive_infinitive) {
+      const rp = verb.present_reflexive;
+      const rRows = rows.map(r => { const form = rp[r] || ''; const active = matchForm(form); return `<div class="verb-conj-row${active ? ' active' : ''}"><span class="verb-pronoun">${labels[r]}</span><span class="verb-form" dir="ltr">${escapeHtml(form) || '—'}</span></div>`; }).join('');
+      reflexiveHtml = `<div class="verb-reflexive-block"><div class="verb-section-label">🔄 <strong dir="ltr" style="margin-inline-start:6px;">${escapeHtml(verb.reflexive_infinitive)}</strong></div>${verb.reflexive_meaning ? `<div class="verb-reflexive-meaning">${escapeHtml(verb.reflexive_meaning)}</div>` : ''}<div class="verb-conj-table">${rRows}</div></div>`;
+    }
+    const speakBtn = `<button class="dict-speak-btn" data-speak="${escapeHtml(verb.infinitive)}">🔊</button>`;
+    $('#popupDict').innerHTML = `
+      <div class="dict-popup" data-type="verb">
+        <div class="dict-header">
+          <div class="dict-header-left"><span class="dict-type-icon">⚡</span><span class="dict-type-label">فعل</span></div>
+          <button class="btn-icon" data-close>✕</button>
+        </div>
+        <div class="dict-header-main"><h4 class="dict-word" dir="ltr">${escapeHtml(verb.infinitive)}${speakBtn}</h4></div>
+        <div class="dict-body">
+          <div class="dict-meaning">${escapeHtml(verb.meaning || '—')}</div>
+          <div class="verb-conj-block"><div class="verb-section-label">📝 المضارع</div><div class="verb-conj-table">${conjRows}</div></div>
+          ${reflexiveHtml}
+        </div>
+      </div>`;
+    $('#popupDict').querySelectorAll('[data-close]').forEach(b => b.addEventListener('click', closeDictionary));
+    $('#popupDict').querySelectorAll('[data-speak]').forEach(b => b.addEventListener('click', e => { e.stopPropagation(); Speech.speak(b.dataset.speak); }));
+  }
+
+  function renderDictVerbCard(entry, clickedForm, entryKey) {
+    const clickExact = Store.exactKey(clickedForm);
+    const sections = parseVerbSummary(entry.summary);
+    const formMatches = (f) => { if (!f) return false; if (Store.exactKey(f) === clickExact) return true; const last = String(f).trim().split(/\s+/).pop(); return Store.exactKey(last) === clickExact; };
+    let sectionsHtml = '';
+    if (sections.length > 0) {
+      sectionsHtml = sections.map(section => {
+        const hasMatch = section.forms.some(formMatches);
+        const chipsHtml = section.forms.map(f => { const active = formMatches(f); return `<span class="verb-form-chip${active ? ' active' : ''}" dir="ltr">${escapeHtml(f)}</span>`; }).join('');
+        return `<div class="verb-tense-block${hasMatch ? ' has-match' : ''}"><div class="verb-tense-label">${escapeHtml(section.label)}</div><div class="verb-tense-chips">${chipsHtml}</div></div>`;
+      }).join('');
+    } else if (entry.summary) {
+      sectionsHtml = `<div class="verb-tense-block"><div class="verb-tense-label">📝 التصريفات</div><div class="summary-text">${escapeHtml(entry.summary)}</div></div>`;
+    }
+    const lemmaHtml = (entry.lemma && entry.lemma !== entry.word) ? `<div class="dict-lemma" dir="ltr">${escapeHtml(entry.lemma)}</div>` : '';
+    const speakBtn = `<button class="dict-speak-btn" data-speak="${escapeHtml(entry.word || entry.lemma || clickedForm)}">🔊</button>`;
+    $('#popupDict').innerHTML = `
+      <div class="dict-popup" data-type="verb">
+        <div class="dict-header">
+          <div class="dict-header-left"><span class="dict-type-icon">⚡</span><span class="dict-type-label">فعل</span></div>
+          <button class="btn-icon" data-close>✕</button>
+        </div>
+        <div class="dict-header-main">
+          <h4 class="dict-word" dir="ltr">${escapeHtml(entry.word || entry.lemma || clickedForm)}${speakBtn}</h4>
+          ${lemmaHtml}
+        </div>
+        <div class="dict-body">
+          <div class="dict-meaning">${escapeHtml(entry.meaning || '—')}</div>
+          ${sectionsHtml || '<div style="color:var(--text-soft);text-align:center;padding:12px;font-size:13px;">لا توجد تصريفات</div>'}
+          <button class="btn-dict-edit" data-edit>✏️ تعديل</button>
+        </div>
+      </div>`;
+    $('#popupDict').querySelectorAll('[data-close]').forEach(b => b.addEventListener('click', closeDictionary));
+    $('#popupDict').querySelectorAll('[data-speak]').forEach(b => b.addEventListener('click', e => { e.stopPropagation(); Speech.speak(b.dataset.speak); }));
+    const editBtn = $('#popupDict').querySelector('[data-edit]');
+    if (editBtn) editBtn.addEventListener('click', () => { const orig = currentDictContext ? currentDictContext.original : (entry.word || clickedForm); renderDictForm(orig, entry); });
+  }
+
+  function renderDictEntry(entry) {
+    const type = entry.type || 'word';
+    const meta = { verb: { label: 'فعل', icon: '⚡' }, preposition: { label: 'حرف جر', icon: '🔗' }, article: { label: 'أداة', icon: '📎' }, word: { label: 'كلمة', icon: '📖' } }[type] || { label: 'كلمة', icon: '📖' };
+    let summaryHtml = '';
+    if (entry.summary) {
+      if (type === 'preposition' || type === 'article') summaryHtml = `<div class="dict-summary dict-summary-usage"><div class="summary-label">💡 القواعد</div><div class="summary-text">${escapeHtml(entry.summary)}</div></div>`;
+      else summaryHtml = `<div class="dict-summary dict-summary-note"><div class="summary-label">📝 ملاحظات</div><div class="summary-text">${escapeHtml(entry.summary)}</div></div>`;
+    }
+    const lemmaHtml = entry.lemma && entry.lemma !== entry.word ? `<div class="dict-lemma" dir="ltr">${escapeHtml(entry.lemma)}</div>` : '';
+    const wordToSay = entry.word || (currentDictContext ? currentDictContext.original : '') || '';
+    const speakBtn = `<button class="dict-speak-btn" data-speak="${escapeHtml(wordToSay)}">🔊</button>`;
+    $('#popupDict').innerHTML = `
+      <div class="dict-popup" data-type="${type}">
+        <div class="dict-header">
+          <div class="dict-header-left"><span class="dict-type-icon">${meta.icon}</span><span class="dict-type-label">${meta.label}</span></div>
+          <button class="btn-icon" data-close>✕</button>
+        </div>
+        <div class="dict-header-main">
+          <h4 class="dict-word" dir="ltr">${escapeHtml(wordToSay)}${speakBtn}</h4>
+          ${lemmaHtml}
+        </div>
+        <div class="dict-body">
+          <div class="dict-meaning">${escapeHtml(entry.meaning || '—')}</div>
+          ${summaryHtml}
+          <button class="btn-dict-edit" data-edit>✏️ تعديل</button>
+        </div>
+      </div>`;
+    $('#popupDict').querySelectorAll('[data-close]').forEach(b => b.addEventListener('click', closeDictionary));
+    $('#popupDict').querySelectorAll('[data-speak]').forEach(b => b.addEventListener('click', e => { e.stopPropagation(); Speech.speak(b.dataset.speak); }));
+    const editBtn = $('#popupDict').querySelector('[data-edit]');
+    if (editBtn) editBtn.addEventListener('click', () => { const orig = currentDictContext ? currentDictContext.original : entry.word; renderDictForm(orig, entry); });
+  }
+
+  function renderDictForm(original, existing) {
+    const isEdit = !!existing;
+    const e = existing || { word: original, lemma: '', type: 'word', meaning: '', summary: '' };
+    $('#popupDict').innerHTML = `
+      <div class="dict-popup" data-type="form">
+        <div class="dict-header">
+          <div class="dict-header-left">
+            <span class="dict-type-icon">${isEdit ? '✏️' : '➕'}</span>
+            <span class="dict-type-label">${isEdit ? 'تعديل' : 'كلمة جديدة'}</span>
+          </div>
+          <button class="btn-icon" data-close>✕</button>
+        </div>
+        <div class="dict-header-main"><h4 class="dict-word" dir="ltr">${escapeHtml(original)}</h4></div>
+        <div class="dict-body">
+          <label class="dict-field-label">نوع الكلمة</label>
+          <select class="input" id="dictType">
+            <option value="word" ${e.type === 'word' ? 'selected' : ''}>كلمة</option>
+            <option value="verb" ${e.type === 'verb' ? 'selected' : ''}>فعل</option>
+            <option value="preposition" ${e.type === 'preposition' ? 'selected' : ''}>حرف جر</option>
+            <option value="article" ${e.type === 'article' ? 'selected' : ''}>أداة</option>
+          </select>
+          <label class="dict-field-label">المصدر / الجذر</label>
+          <input class="input" id="dictLemma" dir="ltr" placeholder="e.g. mangiare" value="${escapeHtml(e.lemma || '')}" />
+          <label class="dict-field-label">المعنى</label>
+          <input class="input" id="dictMeaning" placeholder="المعنى" value="${escapeHtml(e.meaning || '')}" />
+          <label class="dict-field-label">ملخص / تصريفات</label>
+          <textarea class="input" id="dictSummary" rows="4" placeholder="المضارع: io mangio…">${escapeHtml(e.summary || '')}</textarea>
+          <button class="btn btn-secondary" id="dictSave" style="margin-top:8px;">💾 حفظ</button>
+        </div>
+      </div>`;
+    $('#popupDict').querySelectorAll('[data-close]').forEach(b => b.addEventListener('click', closeDictionary));
+    $('#dictSave').addEventListener('click', saveDictForm);
+  }
+
+  async function saveDictForm() {
+    if (!currentDictContext) return;
+    const type = $('#dictType').value;
+    const lemma = $('#dictLemma').value.trim();
+    const meaning = $('#dictMeaning').value.trim();
+    const summary = $('#dictSummary').value.trim();
+    if (!meaning) { toast('أدخل المعنى', 'err'); return; }
+    const { key, original } = currentDictContext;
+    const entry = { word: original, lemma: lemma || original, type, meaning, summary };
+    setSync('syncing');
+    try {
+      await Store.saveDictionaryEntry(original, entry);
+      state.dict[key] = Object.assign({ id: key }, entry);
+      buildVerbFormsIndex();
+      setSync('online');
+      toast('تم الحفظ ✓', 'ok');
+      if (type === 'verb') renderDictVerbCard(entry, original, key);
+      else renderDictEntry(entry);
+    } catch (err) { console.error(err); setSync('offline'); toast('فشل الحفظ', 'err'); }
+  }
+
+  function openList(mode) {
+    state.listMode = mode;
+    state.listFilter = '';
+    $('#listSearch').value = '';
+    const titles = { today: 'المراجعة اليومية', mistakes: 'الجمل الصعبة', frozen: 'المجمّدة', all: 'كل الجمل', starred: 'الجمل المميزة ⭐', rehab: '🎯 قائمة التأهيل', 'ar-today': 'المراجعة العربية اليوم', 'ar-starred': 'المميزة عربي ⭐', 'ar-mistakes': 'الجمل الصعبة عربي', captive: '🔒 الجمل الحبيسة', 'ar-eligible': 'كل المؤهلة للعربي' };
+    $('#listTitle').textContent = titles[mode] || 'القائمة';
+    const actions = $('#listActions'); actions.innerHTML = '';
+    if (mode === 'all' && state.sentences.length > 0) {
+      const copyBtn = document.createElement('button'); copyBtn.className = 'btn btn-secondary'; copyBtn.textContent = '📋 نسخ'; copyBtn.addEventListener('click', copyAll);
+      const dlBtn = document.createElement('button'); dlBtn.className = 'btn btn-secondary'; dlBtn.textContent = '⬇️ تحميل'; dlBtn.addEventListener('click', downloadAll);
+      actions.appendChild(copyBtn); actions.appendChild(dlBtn);
+    }
+    if (mode === 'mistakes') {
+      const btn = document.createElement('button'); btn.className = 'btn btn-secondary'; btn.textContent = '🔁 ابدأ مراجعة الصعبة'; btn.addEventListener('click', () => startHardReview('it'));
+      actions.appendChild(btn);
+    }
+    if (mode === 'ar-mistakes') {
+      const btn = document.createElement('button'); btn.className = 'btn btn-secondary'; btn.textContent = '🔁 ابدأ مراجعة الصعبة'; btn.addEventListener('click', () => startHardReview('ar'));
+      actions.appendChild(btn);
+    }
+    renderList(); showView('list');
+  }
+
+  function getListItems(mode) {
+    let items = [];
+    if (mode === 'today') items = dueToday().slice();
+    if (mode === 'mistakes') items = mistakesList().slice();
+    if (mode === 'frozen') items = frozenList().slice();
+    if (mode === 'all') items = state.sentences.slice();
+    if (mode === 'starred') items = state.sentences.filter(s => s.is_starred).slice();
+    if (mode === 'rehab') items = rehabList().slice();
+    if (mode === 'ar-today') items = dueTodayAr().slice();
+    if (mode === 'ar-starred') items = arEligibleList().filter(s => s.is_starred).slice();
+    if (mode === 'ar-mistakes') items = mistakesListAr().slice();
+    if (mode === 'captive') items = captiveList().slice();
+    if (mode === 'ar-eligible') items = arEligibleList().slice();
+    if (state.listFilter) {
+      const f = state.listFilter.toLowerCase();
+      items = items.filter(s => (s.italian || '').toLowerCase().includes(f) || (s.arabic || '').toLowerCase().includes(f));
+    }
+    return items;
+  }
+
+  function renderList() {
+    const mode = state.listMode, wrap = $('#listContent');
+    if (!mode) return;
+    const items = getListItems(mode);
+    if (mode === 'rehab') {
+      const all = rehabList();
+      if (all.length === 0) { wrap.innerHTML = `<div class="empty-state"><span class="em">🎯</span>لا توجد جمل</div>`; return; }
+      const validIds = new Set(all.map(s => s.id));
+      state.rehabSelectedIds.forEach(id => { if (!validIds.has(id)) state.rehabSelectedIds.delete(id); });
+      wrap.innerHTML = `<div class="rehab-selection-bar"><span class="info">محدد ${state.rehabSelectedIds.size}</span><button class="btn btn-primary" id="startRehabBtn" style="width:auto;padding:8px 14px;font-size:13px;">ابدأ الجلسة</button></div>`;
+      items.forEach(s => wrap.appendChild(buildListItem(s, mode)));
+      $('#startRehabBtn').addEventListener('click', startRehabSession);
+      return;
+    }
+    if (items.length === 0) {
+      const msgs = { today: 'لا مستحقة', mistakes: 'لا صعبة 🎉', frozen: 'لا مجمّدة', all: 'لا جمل', starred: 'لا مميزة ⭐', rehab: 'لا تأهيل', 'ar-today': 'لا مستحقة عربياً', 'ar-starred': 'لا مميزة عربي', 'ar-mistakes': 'لا صعبة عربي', captive: 'لا حبيسة', 'ar-eligible': 'لا مؤهلة' };
+      wrap.innerHTML = `<div class="empty-state"><span class="em">📭</span>${msgs[mode] || ''}</div>`;
+      return;
+    }
+    if (mode === 'all' || mode === 'starred' || mode === 'rehab') items.sort((a, b) => (b.created_at || 0) - (a.created_at || 0));
+    else if (mode === 'today' || mode === 'ar-today') items.sort((a, b) => ((mode === 'ar-today' ? a.ar_next_review : a.next_review) || 0) - ((mode === 'ar-today' ? b.ar_next_review : b.next_review) || 0));
+    wrap.innerHTML = '';
+    items.forEach(s => wrap.appendChild(buildListItem(s, mode)));
+  }
+
+  function buildListItem(s, mode) {
+    const el = document.createElement('div');
+    el.className = 'list-item';
+    let badges = '';
+    if (s.is_starred) badges += '<span class="badge starred">⭐</span>';
+    if (s.is_frozen) badges += '<span class="badge frozen">❄️</span>';
+    if (s.in_rehab) badges += '<span class="badge rehab">🎯</span>';
+    if (s.in_mistake_bank) badges += '<span class="badge hard">⚠️</span>';
+    if (s.ar_in_mistake_bank) badges += '<span class="badge hard">⚠️ ع</span>';
+    if (s.easy_streak) badges += `<span class="badge easy">س×${s.easy_streak}</span>`;
+    if (s.medium_streak) badges += `<span class="badge medium">م×${s.medium_streak}</span>`;
+    if (s.ar_easy_streak) badges += `<span class="badge easy">ع س×${s.ar_easy_streak}</span>`;
+    if (s.dict_checked) badges += '<span class="badge">✓</span>';
+    badges += `<span class="badge">${fmtDate(mode === 'ar-today' ? s.ar_next_review : s.next_review)}</span>`;
+    el.innerHTML = `<div class="list-item-it">${escapeHtml(s.italian)}</div><div class="list-item-ar">${escapeHtml(s.arabic)}</div><div class="list-item-meta">${badges}</div><div class="list-item-actions"></div>`;
+    const actions = el.querySelector('.list-item-actions');
+    const mk = (label, cls, fn) => { const b = document.createElement('button'); b.className = 'mini-btn ' + (cls || ''); b.textContent = label; b.addEventListener('click', fn); return b; };
+    if (mode === 'rehab') {
+      const header = document.createElement('div'); header.className = 'rehab-check';
+      const cb = document.createElement('input'); cb.type = 'checkbox'; cb.checked = state.rehabSelectedIds.has(s.id);
+      cb.addEventListener('change', () => { if (cb.checked) state.rehabSelectedIds.add(s.id); else state.rehabSelectedIds.delete(s.id); renderList(); });
+      const lbl = document.createElement('label'); lbl.textContent = 'تحديد';
+      header.appendChild(cb); header.appendChild(lbl);
+      el.insertBefore(header, el.firstChild);
+      actions.appendChild(mk('✏️ تعديل الكلمات', 'edit', () => openRehabWordSelector(s)));
+    }
+    if (mode === 'mistakes') { actions.appendChild(mk('✓ صح', 'ok', () => markCorrect(s.id, 'it'))); actions.appendChild(mk('✗ خطأ', 'no', () => markWrong(s.id, 'it'))); }
+    else if (mode === 'ar-mistakes') { actions.appendChild(mk('✓ صح', 'ok', () => markCorrect(s.id, 'ar'))); actions.appendChild(mk('✗ خطأ', 'no', () => markWrong(s.id, 'ar'))); }
+    else if (mode === 'frozen') { actions.appendChild(mk('♻️ إلغاء', 'freeze', () => unfreezeSentence(s.id))); actions.appendChild(mk('🗑️', 'danger', () => removeSentence(s.id))); }
+    else if (mode === 'captive') { actions.appendChild(mk('🇮🇹 راجعها', 'edit', () => { state.reviewMode = 'it'; state.reviewType = 'daily-it'; startReview([s]); })); }
+    else if (mode === 'all' || mode === 'starred' || mode === 'ar-starred' || mode === 'ar-eligible' || mode === 'rehab') { actions.appendChild(mk('🗑️', 'danger', () => removeSentence(s.id))); }
+    if (mode !== 'frozen' && mode !== 'rehab' && mode !== 'captive') {
+      if (s.is_frozen) actions.appendChild(mk('♻️ إلغاء', 'freeze', () => unfreezeSentence(s.id)));
+      else actions.appendChild(mk('❄️ تجميد', 'freeze', () => freezeSentence(s.id)));
+    }
+    actions.appendChild(mk('🔊', '', () => Speech.speak(s.italian)));
+    actions.appendChild(mk('✏️', 'edit', () => openEditPopup(s)));
+    actions.appendChild(mk(s.is_starred ? '⭐' : '☆', s.is_starred ? 'star-on' : '', () => toggleStar(s.id)));
+    if (!s.in_rehab && mode !== 'rehab') { actions.appendChild(mk('🎯', 'rehab-btn', () => moveToRehab(s.id))); }
+    return el;
+  }
+
+  function fmtDate(ts) {
+    if (!ts) return '—';
+    const target = SRS.startOfReviewDay(new Date(ts));
+    const today = SRS.startOfReviewDay();
+    const diff = Math.round((target - today) / 86400000);
+    if (diff === 0) return 'اليوم';
+    if (diff === -1) return 'أمس';
+    if (diff === 1) return 'غدًا';
+    if (diff > 1 && diff <= 7) return `بعد ${diff}`;
+    if (diff < 0) return `متأخرة ${Math.abs(diff)}`;
+    const d = new Date(ts);
+    return `${d.getDate()}/${d.getMonth()+1}`;
+  }
+
+  async function updateAndRefresh(id, patch) {
+    const s = state.sentencesById.get(id) || state.sentences.find(x => x.id === id);
+    if (!s) return false;
+    const oldData = {};
+    Object.keys(patch).forEach(k => oldData[k] = s[k]);
+    Object.assign(s, patch);
+    setSync('syncing');
+    try {
+      await Store.updateSentence(id, patch);
+      setSync('online');
+      renderList(); renderDashboard();
+      return true;
+    } catch (err) {
+      Object.assign(s, oldData);
+      setSync('offline');
+      toast('تعذّر التحديث', 'err');
+      return false;
+    }
+  }
+
+  async function markCorrect(id, mode) {
+    const s = state.sentencesById.get(id) || state.sentences.find(x => x.id === id);
+    if (!s) return;
+    const patch = mode === 'ar' ? { ar_in_mistake_bank: false, ar_next_review: SRS.scheduleIn(1) } : SRS.applyCorrectFromMistakes(s);
+    const ok = await updateAndRefresh(id, patch);
+    if (ok) toast('خرجت من الصعبة ✓', 'ok');
+  }
+  async function markWrong(id, mode) {
+    const s = state.sentencesById.get(id) || state.sentences.find(x => x.id === id);
+    if (!s) return;
+    const patch = mode === 'ar' ? { ar_in_mistake_bank: true, ar_next_review: SRS.scheduleIn(1) } : SRS.applyWrongFromMistakes(s);
+    const ok = await updateAndRefresh(id, patch);
+    if (ok) toast('تبقى صعبة');
+  }
+  async function freezeSentence(id) { const ok = await updateAndRefresh(id, { is_frozen: true }); if (ok) toast('تم التجميد ❄️'); }
+  async function unfreezeSentence(id) { const ok = await updateAndRefresh(id, { is_frozen: false }); if (ok) toast('تم الإلغاء ♻️', 'ok'); }
+  async function removeSentence(id) {
+    if (!(await askConfirm('حذف الجملة نهائيًا؟'))) return;
+    setSync('syncing');
+    try {
+      await Store.deleteSentence(id);
+      state.sentences = state.sentences.filter(x => x.id !== id);
+      state.sentencesById.delete(id);
+      setSync('online'); toast('تم الحذف');
+    } catch (err) { console.error(err); setSync('offline'); toast('تعذّر الحذف', 'err'); }
+    renderList(); renderDashboard();
+  }
+
+  function serializeAll() {
+    return state.sentences.slice().sort((a, b) => (b.created_at || 0) - (a.created_at || 0)).map(s => `${s.italian}\t${s.arabic}`).join('\n');
+  }
+  async function copyAll() {
+    const text = serializeAll();
+    try { await navigator.clipboard.writeText(text); toast('تم النسخ ✓', 'ok'); }
+    catch (_) {
+      const ta = document.createElement('textarea'); ta.value = text; document.body.appendChild(ta); ta.select();
+      try { document.execCommand('copy'); toast('تم النسخ ✓', 'ok'); } catch (e) { toast('فشل', 'err'); }
+      ta.remove();
+    }
+  }
+  function downloadAll() {
+    const text = serializeAll();
+    const blob = new Blob([text], { type: 'text/plain;charset=utf-8' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    const t = new Date();
+    const key = `${t.getFullYear()}-${String(t.getMonth()+1).padStart(2,'0')}-${String(t.getDate()).padStart(2,'0')}`;
+    a.href = url; a.download = `imparo-backup-${key}.txt`;
+    document.body.appendChild(a); a.click(); a.remove();
+    URL.revokeObjectURL(url);
+    toast('تم التحميل ✓', 'ok');
+  }
+
+  function openStreakModal() {
+    const todayKey = SRS.reviewDayKey();
+    const activity = state.user.activity_log || {};
+    const circles = [];
+    for (let i = 27; i >= 0; i--) {
+      const d = SRS.startOfReviewDay();
+      d.setDate(d.getDate() - i);
+      const key = dayKeyFor(d);
+      const status = activity[key];
+      const isToday = key === todayKey;
+      const cls = 'activity-circle' + (status === 'done' ? ' done' : status === 'shield' ? ' shield' : '') + (isToday ? ' today' : '');
+      const symbol = status === 'done' ? '✓' : status === 'shield' ? '🛡️' : '';
+      circles.push(`<div class="${cls}" title="${key}">${symbol}</div>`);
+    }
+    const shieldDays = {};
+    Object.entries(activity).forEach(([k, v]) => { if (v === 'shield') { const wd = new Date(k + 'T12:00:00').getDay(); shieldDays[wd] = (shieldDays[wd] || 0) + 1; } });
+    const wdNames = ['الأحد','الاثنين','الثلاثاء','الأربعاء','الخميس','الجمعة','السبت'];
+    let topWD = null, topCount = 0;
+    Object.entries(shieldDays).forEach(([wd, c]) => { if (c > topCount) { topCount = c; topWD = +wd; } });
+    const topWdLabel = topWD !== null ? wdNames[topWD] : '—';
+    $('#streakBox').innerHTML = `
+      <div class="stats-header"><div style="font-weight:800;font-size:16px;">🔥 السلسلة والدروع</div><button class="btn-icon" onclick="document.getElementById('streakOverlay').classList.remove('is-open')">✕</button></div>
+      <div class="stats-body">
+        <div class="stats-mini">
+          <div class="stats-mini-item"><div class="v">🔥 ${state.user.streak || 0}</div><div class="l">السلسلة</div></div>
+          <div class="stats-mini-item"><div class="v">🛡️ ${state.user.shields || 0}</div><div class="l">الدروع</div></div>
+          <div class="stats-mini-item"><div class="v">${state.user.best_streak || 0}</div><div class="l">أفضل</div></div>
+          <div class="stats-mini-item"><div class="v">${topWdLabel}</div><div class="l">أكثر يوم درع (${topCount})</div></div>
+        </div>
+        <div style="font-size:13px;font-weight:700;margin-top:8px;">آخر 28 يوماً:</div>
+        <div class="activity-circles">${circles.join('')}</div>
+        <p style="font-size:11.5px;color:var(--text-soft);text-align:center;margin-top:8px;">✓ منجز · 🛡️ محمي</p>
+      </div>`;
+    $('#streakOverlay').classList.add('is-open');
+  }
+
+  function getPeriodRange(period) {
+    const today = SRS.startOfReviewDay();
+    const { mode, offset } = period;
+    let from = new Date(today), to = new Date(today);
+    if (mode === 'day') { from.setDate(from.getDate() + offset); to = new Date(from); }
+    else if (mode === 'week') { from.setDate(from.getDate() - 6 + offset * 7); to.setDate(to.getDate() + offset * 7); }
+    else if (mode === 'month') { from.setDate(1); from.setMonth(from.getMonth() + offset); to = new Date(from); to.setMonth(to.getMonth() + 1); to.setDate(0); }
+    else if (mode === 'year') { from.setMonth(0); from.setDate(1); from.setFullYear(from.getFullYear() + offset); to = new Date(from); to.setMonth(11); to.setDate(31); }
+    return { from, to };
+  }
+
+  function computePeriodStats(mode) {
+    const stats = state.user.daily_stats || {};
+    let it = 0, ar = 0, easy = 0, medium = 0, hard = 0, days = 0;
+    let from, to;
+    if (mode === 'custom') {
+      if (!state.statsCustomFrom || !state.statsCustomTo) return { it, ar, easy, medium, hard, days, from: null, to: null };
+      from = new Date(state.statsCustomFrom); to = new Date(state.statsCustomTo);
+    } else { const r = getPeriodRange(state.statsPeriod); from = r.from; to = r.to; }
+    for (let d = new Date(from); d <= to; d.setDate(d.getDate() + 1)) {
+      const ds = stats[dayKeyFor(d)];
+      if (ds) { it += ds.it || 0; ar += ds.ar || 0; easy += ds.easy || 0; medium += ds.medium || 0; hard += ds.hard || 0; days++; }
+    }
+    return { it, ar, easy, medium, hard, days, from, to };
+  }
+
+  function openStatsModal() {
+    const stats = state.user.daily_stats || {};
+    const totalSentences = state.sentences.length;
+    const dictWords = Object.keys(state.dict).length;
+    const totalReviews = state.user.total_reviews || 0;
+    const bestStreak = state.user.best_streak || 0;
+    const buckets = { hard: 0, d7: 0, month: 0, long: 0 };
+    state.sentences.forEach(s => {
+      const streak = s.easy_streak || 0;
+      if (s.in_mistake_bank || s.in_rehab || streak === 0) buckets.hard++;
+      else if (streak <= 4) buckets.d7++;
+      else if (streak <= 7) buckets.month++;
+      else buckets.long++;
+    });
+    const total = totalSentences || 1;
+    const pHard = (buckets.hard / total * 100).toFixed(0);
+    const p7 = (buckets.d7 / total * 100).toFixed(0);
+    const pMonth = (buckets.month / total * 100).toFixed(0);
+    const pLong = (buckets.long / total * 100).toFixed(0);
+    const chartBars = [];
+    for (let i = 29; i >= 0; i--) {
+      const d = SRS.startOfReviewDay();
+      d.setDate(d.getDate() - i);
+      const key = dayKeyFor(d);
+      const ds = stats[key];
+      chartBars.push({ key, count: ds ? (ds.it + ds.ar) : 0 });
+    }
+    const maxCount = Math.max(1, ...chartBars.map(b => b.count));
+    const pStats = computePeriodStats(state.statsPeriod.mode);
+    const pRangeLabel = pStats.from && pStats.to ? `${pStats.from.getDate()}/${pStats.from.getMonth()+1} → ${pStats.to.getDate()}/${pStats.to.getMonth()+1}` : 'اختر الفترة';
+    const periodTabs = ['day', 'week', 'month', 'year', 'custom'];
+    const tabLabels = { day: 'يوم', week: 'أسبوع', month: 'شهر', year: 'سنة', custom: 'محددة' };
+    const canGoForward = state.statsPeriod.offset < 0;
+    $('#statsBox').innerHTML = `
+      <div class="stats-header"><div style="font-weight:800;font-size:16px;">📊 إحصائيات Imparo</div><button class="btn-icon" id="statsClose">✕</button></div>
+      <div class="stats-body">
+        <div class="stats-mini">
+          <div class="stats-mini-item"><div class="v">${totalSentences}</div><div class="l">إجمالي الجمل</div></div>
+          <div class="stats-mini-item"><div class="v">${dictWords}</div><div class="l">كلمات القاموس</div></div>
+          <div class="stats-mini-item"><div class="v">${totalReviews}</div><div class="l">إجمالي المراجعات</div></div>
+          <div class="stats-mini-item"><div class="v">🏆 ${bestStreak}</div><div class="l">أعلى سلسلة</div></div>
+        </div>
+        <div style="font-size:13px;font-weight:800;margin:14px 0 6px;">شريط الإتقان:</div>
+        <div class="mastery-bar">
+          <div class="mastery-seg" style="width:${pHard}%;background:var(--hard);"></div>
+          <div class="mastery-seg" style="width:${p7}%;background:var(--medium);"></div>
+          <div class="mastery-seg" style="width:${pMonth}%;background:#4a6ee0;"></div>
+          <div class="mastery-seg" style="width:${pLong}%;background:var(--easy);"></div>
+        </div>
+        <div class="mastery-legend">
+          <span><span class="mastery-dot" style="background:var(--hard);"></span>صعبة (${pHard}%)</span>
+          <span><span class="mastery-dot" style="background:var(--medium);"></span>7 أيام (${p7}%)</span>
+          <span><span class="mastery-dot" style="background:#4a6ee0;"></span>شهر (${pMonth}%)</span>
+          <span><span class="mastery-dot" style="background:var(--easy);"></span>🏆 (${pLong}%)</span>
+        </div>
+        <div style="font-size:13px;font-weight:800;margin:18px 0 6px;">مستعرض الفترات:</div>
+        <div class="period-nav">
+          <div class="period-arrows">
+            <button class="period-btn" id="periodPrev">◀</button>
+            <button class="period-btn" id="periodNext" ${!canGoForward ? 'disabled' : ''}>▶</button>
+          </div>
+          <div class="period-tabs">${periodTabs.map(t => `<button class="period-btn${state.statsPeriod.mode === t ? ' active' : ''}" data-ptab="${t}">${tabLabels[t]}</button>`).join('')}</div>
+        </div>
+        ${state.statsPeriod.mode === 'custom' ? `<div class="period-custom"><label>من:</label><input type="date" id="statsFrom" value="${state.statsCustomFrom || ''}" /><label>إلى:</label><input type="date" id="statsTo" value="${state.statsCustomTo || ''}" /><button class="period-btn" id="statsCustomApply">تطبيق</button></div>` : ''}
+        <div style="text-align:center;font-size:11.5px;color:var(--text-soft);margin-bottom:8px;">${pRangeLabel}</div>
+        <div class="stats-mini">
+          <div class="stats-mini-item"><div class="v">${pStats.it}</div><div class="l">إيطالي</div></div>
+          <div class="stats-mini-item"><div class="v">${pStats.ar}</div><div class="l">عربي</div></div>
+          <div class="stats-mini-item"><div class="v" style="color:var(--easy)">${pStats.easy}</div><div class="l">سهل</div></div>
+          <div class="stats-mini-item"><div class="v" style="color:var(--medium)">${pStats.medium}</div><div class="l">متوسط</div></div>
+          <div class="stats-mini-item"><div class="v" style="color:var(--hard)">${pStats.hard}</div><div class="l">صعب</div></div>
+          <div class="stats-mini-item"><div class="v">${pStats.days}</div><div class="l">أيام نشاط</div></div>
+        </div>
+        <div style="font-size:13px;font-weight:800;margin:18px 0 6px;">آخر 30 يوماً:</div>
+        <div class="chart-wrap">${chartBars.map(b => `<div class="chart-bar" style="height:${(b.count / maxCount * 100) || 2}%;" title="${b.key}: ${b.count}"></div>`).join('')}</div>
+        <div class="chart-labels"><span>قبل 30 يوم</span><span>اليوم</span></div>
+      </div>`;
+    $('#statsOverlay').classList.add('is-open');
+    $('#statsClose').addEventListener('click', () => $('#statsOverlay').classList.remove('is-open'));
+    $$('#statsBox [data-ptab]').forEach(btn => btn.addEventListener('click', () => { state.statsPeriod.mode = btn.dataset.ptab; state.statsPeriod.offset = 0; openStatsModal(); }));
+    $('#periodPrev').addEventListener('click', () => { state.statsPeriod.offset--; openStatsModal(); });
+    $('#periodNext').addEventListener('click', () => { if (state.statsPeriod.offset < 0) { state.statsPeriod.offset++; openStatsModal(); } });
+    const applyBtn = $('#statsCustomApply');
+    if (applyBtn) applyBtn.addEventListener('click', () => { state.statsCustomFrom = $('#statsFrom').value; state.statsCustomTo = $('#statsTo').value; openStatsModal(); });
+  }
+
+  function extractWords(text) {
+    const words = [];
+    const parts = String(text).split(/(\s+)/);
+    parts.forEach(part => {
+      if (/^\s+$/.test(part)) return;
+      // Support both straight (') and curly (’) apostrophes
+      const m = part.match(/^([^\p{L}'’]*)([\p{L}]+(?:['’][\p{L}]+)*)(.*)$/u);
+      if (m && m[2]) words.push(m[2]);
+    });
+    return words;
+  }
+
+  function openScanModal() {
+    $('#scanBox').innerHTML = `
+      <div class="scan-header"><div style="font-weight:800;font-size:16px;">🔍 فحص القاموس</div><button class="btn-icon" id="scanClose">✕</button></div>
+      <div class="scan-body" id="scanBody">
+        <p style="font-size:13px;color:var(--text-soft);margin-bottom:12px;">يفحص الجمل غير المفحوصة ويتحقق من كلماتها.</p>
+        <button class="btn btn-primary" id="scanStart">ابدأ الفحص</button>
+      </div>`;
+    $('#scanOverlay').classList.add('is-open');
+    $('#scanClose').addEventListener('click', () => $('#scanOverlay').classList.remove('is-open'));
+    $('#scanStart').addEventListener('click', runScan);
+  }
+
+  /* Parallel scan — collects passed sentences and updates them all at once via Promise.all */
+  async function runScan() {
+    const unchecked = state.sentences.filter(s => !s.dict_checked);
+    if (unchecked.length === 0) { $('#scanBody').innerHTML = '<div class="empty-state"><span class="em">✓</span>جميع الجمل مفحوصة</div>'; return; }
+    $('#scanBody').innerHTML = '<div class="dict-loading">جارٍ الفحص…</div>';
+    const passed = [], failed = [], passedNow = [];
+    for (const s of unchecked) {
+      const words = extractWords(s.italian);
+      const missing = [];
+      for (const w of words) {
+        const key = Store.exactKey(w);
+        if (!key) continue;
+        if (state.verbFormsIndex.has(key)) continue;
+        if (findDictEntry(w)) continue;
+        missing.push(w);
+      }
+      if (missing.length === 0) { passed.push(s); passedNow.push(s); }
+      else failed.push({ sentence: s, missing });
+    }
+    if (passedNow.length > 0) {
+      setSync('syncing');
+      let hasError = false;
+      await Promise.all(passedNow.map(async s => {
+        try { await Store.updateSentence(s.id, { dict_checked: true }); s.dict_checked = true; }
+        catch (e) { console.warn('[runScan] updateSentence:', e); hasError = true; }
+      }));
+      setSync(hasError ? 'offline' : 'online');
+    }
+    state.scanResult = { passed, failed };
+    renderScanResult();
+  }
+
+  function renderScanResult() {
+    const { passed, failed } = state.scanResult || { passed: [], failed: [] };
+    let html = `<div class="scan-section-title">✓ تم فحصها (${passed.length})</div>`;
+    if (passed.length === 0) html += '<div style="font-size:12px;color:var(--text-soft);padding:6px;">— لا شيء</div>';
+    else { html += '<div class="scan-list">'; passed.forEach(s => { html += `<div class="scan-item"><div class="scan-item-it">${escapeHtml(s.italian)}</div><div class="scan-item-ar">${escapeHtml(s.arabic)}</div><span class="scan-passed-badge">✓</span></div>`; }); html += '</div>'; }
+    html += `<div class="scan-section-title">⚠️ كلمات ناقصة (${failed.length})</div>`;
+    if (failed.length === 0) html += '<div style="font-size:12px;color:var(--text-soft);padding:6px;">— لا شيء</div>';
+    else { html += '<div class="scan-list">'; failed.forEach(f => { html += `<div class="scan-item"><div class="scan-item-it">${escapeHtml(f.sentence.italian)}</div><div class="scan-item-ar">${escapeHtml(f.sentence.arabic)}</div><div class="scan-missing">🔴 ${escapeHtml(f.missing.join(', '))}</div></div>`; }); html += '</div>'; }
+    if (failed.length > 0) {
+      html += `<div class="scan-section-title">📋 البرومبت</div><button class="btn btn-secondary" id="copyPromptBtn" style="margin-bottom:8px;">📋 نسخ</button><textarea class="input" id="scanPromptPreview" rows="4" readonly style="font-size:11px;direction:ltr;font-family:monospace;"></textarea><div class="scan-section-title">📥 استيراد JSON</div><textarea class="input" id="scanImportJson" rows="6" placeholder='[{"word":"...","lemma":"...","type":"word","meaning":"...","summary":"..."}]' style="font-size:11px;direction:ltr;font-family:monospace;"></textarea><button class="btn btn-primary" id="saveImportedBtn" style="margin-bottom:8px;">💾 حفظ</button><button class="btn btn-secondary" id="rescanBtn">🔄 إعادة الفحص</button>`;
+    }
+    $('#scanBody').innerHTML = html;
+    if (failed.length > 0) {
+      const prompt = generatePrompt(failed);
+      $('#scanPromptPreview').value = prompt;
+      $('#copyPromptBtn').addEventListener('click', async () => { try { await navigator.clipboard.writeText(prompt); toast('تم النسخ ✓', 'ok'); } catch (_) { toast('تعذّر النسخ', 'err'); } });
+      $('#saveImportedBtn').addEventListener('click', saveImportedJSON);
+      $('#rescanBtn').addEventListener('click', runScan);
+    }
+  }
+
+  function generatePrompt(failed) {
+    let p = 'أحتاج بيانات قاموس إيطالي-عربي للكلمات التالية في سياق الجمل المرفقة.\n\n';
+    p += 'أعطني النتيجة كمصفوفة JSON فقط (بدون أي نص إضافي) بحقول: word, lemma, type (word|verb|preposition|article), meaning, summary.\n\n';
+    failed.forEach(({ sentence, missing }) => { p += `الجملة: ${sentence.italian}\nالترجمة: ${sentence.arabic}\nالكلمات الناقصة: ${missing.join(', ')}\n\n`; });
+    return p;
+  }
+
+  /* Save imported JSON — then auto rescan so passed sentences move to the "passed" tab */
+  async function saveImportedJSON() {
+    let raw = $('#scanImportJson').value.trim();
+    if (!raw) { toast('الصق JSON', 'err'); return; }
+    raw = raw.replace(/^```(?:json|JSON)?\s*/m, '').replace(/\s*```\s*$/m, '').trim();
+    let items;
+    try { items = JSON.parse(raw); } catch (e) { console.error('[JSON parse]', e); toast('JSON غير صالح', 'err'); return; }
+    if (!Array.isArray(items)) { toast('يجب أن يكون مصفوفة', 'err'); return; }
+    if (items.length === 0) { toast('المصفوفة فارغة', 'err'); return; }
+    setSync('syncing');
+    let saved = 0, skipped = 0;
+    for (const item of items) {
+      if (!item || !item.word || !item.meaning) { skipped++; continue; }
+      const key = Store.exactKey(item.word);
+      if (!key) { skipped++; continue; }
+      try { await Store.saveDictionaryEntry(item.word, item); state.dict[key] = Object.assign({ id: key }, item); saved++; }
+      catch (e) { console.warn('[saveImportedJSON]', e); skipped++; }
+    }
+    buildVerbFormsIndex();
+    setSync('online');
+    toast(`تم حفظ ${saved} كلمة${skipped ? ` · تجاهل ${skipped}` : ''}`, saved > 0 ? 'ok' : 'warn');
+    // Auto-rescan so newly-completable sentences move to "passed" tab
+    await runScan();
+  }
+
+  function bindEvents() {
+    $$('.mode-tab').forEach(tab => tab.addEventListener('click', () => {
+      state.dashboardMode = tab.dataset.mode;
+      $$('.mode-tab').forEach(t => t.classList.toggle('active', t.dataset.mode === state.dashboardMode));
+      $('#panel-italian').hidden = state.dashboardMode !== 'it';
+      $('#panel-arabic').hidden = state.dashboardMode !== 'ar';
+    }));
+    $('#btnStartReview').addEventListener('click', () => { state.reviewMode = 'it'; state.reviewType = 'daily-it'; startReview(); });
+    $('#btnStartStarredReview').addEventListener('click', () => { state.reviewMode = 'it'; state.reviewType = 'daily-it'; startReview('starred'); });
+    $('#btnQuickAdd').addEventListener('click', quickAdd);
+    $('#inputArabic').addEventListener('keydown', e => { if (e.key === 'Enter') quickAdd(); });
+    $('#btnStartArReview').addEventListener('click', () => { state.reviewMode = 'ar'; state.reviewType = 'daily-ar'; startReview('ar'); });
+    $('#btnStartArStarredReview').addEventListener('click', () => { state.reviewMode = 'ar'; state.reviewType = 'daily-ar'; startReview('ar-starred'); });
+    $$('.list-btn').forEach(btn => btn.addEventListener('click', () => openList(btn.dataset.list)));
+    $('#btnExitReview').addEventListener('click', async () => {
+      Speech.cancel();
+      if (await askConfirm('إنهاء الجلسة؟ التقييمات محفوظة.')) { Speech.cancel(); showView('dashboard'); renderDashboard(); }
+    });
+    $('#flipCard').addEventListener('click', flipCard);
+    function getCurrentSpeakText() {
+      if (state.reviewType === 'rehab-words') { const w = state.rehabWords[0]; return w ? w.word : ''; }
+      const s = state.queue[0]; return s ? s.italian : '';
+    }
+    $('#btnSpeakFront').addEventListener('click', e => { e.stopPropagation(); const t = getCurrentSpeakText(); if (t) Speech.speak(t); });
+    $('#btnSpeakFrontSlow').addEventListener('click', e => { e.stopPropagation(); const t = getCurrentSpeakText(); if (t) Speech.speakSlow(t); });
+    $('#btnSpeakBack').addEventListener('click', e => { e.stopPropagation(); const t = getCurrentSpeakText(); if (t) Speech.speak(t); });
+    $('#btnSpeakBackSlow').addEventListener('click', e => { e.stopPropagation(); const t = getCurrentSpeakText(); if (t) Speech.speakSlow(t); });
+    $('#btnSkipHeader').addEventListener('click', e => { e.stopPropagation(); skipCard(); });
+    $('#btnUndo').addEventListener('click', e => { e.stopPropagation(); undoLastRating(); });
+    $('#btnStarCurrent').addEventListener('click', async (e) => { e.stopPropagation(); const s = state.queue[0]; if (!s) return; await toggleStar(s.id); updateStarButton(); });
+    $('#btnBackHome').addEventListener('click', () => { showView('dashboard'); renderDashboard(); });
+    $('#btnBackList').addEventListener('click', () => { state.listMode = null; state.listFilter = ''; showView('dashboard'); renderDashboard(); });
+    $('#listSearch').addEventListener('input', e => { state.listFilter = e.target.value.trim(); renderList(); });
+    $('#brandLogo').addEventListener('click', openStatsModal);
+    $('#streakBadge').addEventListener('click', openStreakModal);
+    $('#btnScan').addEventListener('click', openScanModal);
+    $('#popupOverlay').addEventListener('click', e => {
+      if (e.target !== $('#popupOverlay')) return;
+      const closeBtn = $('#popupDict').querySelector('[data-close]');
+      if (closeBtn) { closeBtn.click(); return; }
+      const cancelBtn = $('#popupDict').querySelector('[data-cancel]');
+      if (cancelBtn) { cancelBtn.click(); return; }
+      closeDictionary();
+    });
+    ['statsOverlay', 'streakOverlay', 'scanOverlay'].forEach(id => {
+      $('#' + id).addEventListener('click', e => { if (e.target === $('#' + id)) $('#' + id).classList.remove('is-open'); });
+    });
+    setInterval(() => { if ($('#view-dashboard').classList.contains('is-active')) renderDashboard(); }, 60 * 1000);
+    const updateOnline = () => setSync(navigator.onLine ? 'online' : 'offline');
+    window.addEventListener('online', updateOnline);
+    window.addEventListener('offline', updateOnline);
+    updateOnline();
+    window.addEventListener('beforeunload', () => Speech.cancel());
+  }
+
+  function showError(msg) {
+    console.error('[Imparo] showError:', msg);
+    $('#bootScreen').hidden = true;
+    $('#errorScreen').hidden = false;
+    $('#errorMessage').textContent = msg || 'خطأ';
+  }
+  function setBootText(msg) { const el = $('#bootText'); if (el) el.textContent = msg; }
+
+  async function boot() {
+    try {
+      await Store.init(setBootText);
+      Speech.setFallbackHandler(msg => toast(msg, 'warn'));
+      setBootText('جارٍ تحميل الجمل…');
+      const [user, sentences, dict, verbs] = await Promise.all([Store.loadUser(), Store.loadSentences(), Store.loadDictionary(), Store.loadVerbs()]);
+      state.user = user;
+      state.sentences = sentences;
+      state.sentencesById = new Map(sentences.map(s => [s.id, s]));
+      state.dict = dict;
+      state.verbs = verbs;
+      await reconcileStreakAndShields();
+      buildVerbFormsIndex();
+      resetDailyCounterIfNeeded();
+      bindEvents();
+      renderDashboard();
+      $('#bootScreen').hidden = true;
+      $('#appRoot').hidden = false;
+      setSync('online');
+      const dictVerbsCount = Object.values(dict).filter(e => e && e.type === 'verb').length;
+      console.info('[Imparo v3.4] جاهز.', 'USER_ID =', Store.getUid(), '| الجمل:', sentences.length, '| أفعال:', verbs.length, '| قاموس:', Object.keys(dict).length, '| صيغ:', state.verbFormsIndex.size);
+    } catch (err) {
+      console.error('[Imparo] فشل التهيئة:', err);
+      const msg = err && err.message ? err.message : (err && err.code ? `خطأ (${err.code})` : 'خطأ');
+      showError(msg);
+    }
+  }
+
+  document.addEventListener('DOMContentLoaded', boot);
+})();
+</script>
+</body>
+</html>
